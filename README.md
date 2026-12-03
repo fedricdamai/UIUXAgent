@@ -11,7 +11,7 @@ UI, UX and website copy reviews.
 
 ## Skills
 
-Design skills from Emil Kowalski, Impeccable, Taste and Unslop live in [.claude/skills](.claude/skills/SOURCES.md). [CLAUDE.md](CLAUDE.md) says which to use when.
+Design skills from Emil Kowalski, Impeccable, Taste, Unslop, Hallmark, UI/UX Pro Max, Jakub Krehel, Scroll World, Diagram Design, Frontend Slides and the Website Cloner live in [.claude/skills](.claude/skills/SOURCES.md). [CLAUDE.md](CLAUDE.md) says which to use when.
 
 ## Redesigns
 

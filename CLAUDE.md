@@ -17,12 +17,16 @@ Full list, versions and licenses: [.claude/skills/SOURCES.md](.claude/skills/SOU
 
 | Job | Skill |
 | --- | --- |
-| Review a site or app screen for UX and visual quality | `impeccable` (`critique`, `audit`) plus the checklists above |
+| Review a site or app screen for UX and visual quality | `better-interface` or `impeccable` (`critique`, `audit`) plus the checklists above |
+| Pick a style, palette and fonts for a product | `ui-ux-pro-max` (run its `scripts/search.py "<product>" --design-system`) |
+| Fix one layer: type, layout, color, motion, copy, accessibility, polish | `better-typography`, `better-layout`, `better-colors`, `better-motion`, `better-writing`, `better-accessibility`, `better-ui` |
+| Copy a live site before redesigning it | `clone-website` |
+| Present a review or diagram a flow | `frontend-slides`, `diagram-design` |
 | Fix a page that looks AI-made | `unslop` (works from code, a link or a screenshot) |
-| Build or redesign a landing page with a real art direction | `design-taste-frontend` (Taste) |
+| Build or redesign a landing page with a real art direction | `hallmark` or `design-taste-frontend` (Taste); `scroll-world` only for a paid 3D scroll film |
 | Polish, motion, the small details | `emil-design-eng`, then `review-animations` or `improve-animations` |
 | Name a motion effect someone described vaguely | `animation-vocabulary` |
-| Stress-test UI with worst-case data | `break-ui` |
+| Stress-test UI with worst-case data | `break-ui` or `break` |
 | Not sure which Emil skill fits | `ask-emil` |
 
 For a review, these skills inform the findings. The deliverable still follows the review rules below: plain language, a fix for each problem, no em-dashes.

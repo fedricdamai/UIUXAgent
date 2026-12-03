@@ -54,3 +54,34 @@ claude mcp add --transport http figma https://mcp.figma.com/mcp
 ```
 
 Cloud sessions already have Chromium and Playwright installed.
+
+## The 10-skill design list (learned 3 December 2026)
+
+Source: an X post ([@GaoShanZkk](https://x.com/GaoShanZkk/status/2128040860269076676)) claiming these 10 design skills have "over 640,000 stars combined". Checked against GitHub search on 3 December 2026: **643,330 stars**, and every per-repo count in the post was within 3% of today's figure. The links in the post were cut off; the full repos are below.
+
+| # | Skill | Repo | Stars (3 Dec 2026) | License | What it's for | In this repo |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Hallmark | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | 65,507 | MIT | Anti-AI-slop design for new pages; ships `sloplint` (a checker for slop tells) and optional comps via Together AI | Installed: `hallmark` |
+| 2 | UI/UX Pro Max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 157,761 | MIT | A searchable design database: styles, palettes, font pairings, UX rules, per tech stack. `scripts/search.py "<product>" --design-system` prints a full recommended system | Installed: `ui-ux-pro-max` |
+| 3 | Taste Skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 124,833 | MIT | Art direction, real photos, 3D product renders, browser-checked builds | Installed earlier: `design-taste-frontend` (already the latest skill folder) |
+| 4 | Scroll World | [oso95/scroll-world](https://github.com/oso95/scroll-world) | 11,379 | MIT | Scroll-scrubbed "fly through a 3D world" landing pages. **Costs money:** renders video through Higgsfield and Monid (pay per clip) | Installed: `scroll-world` (its tool pre-approval line removed) |
+| 5 | Jakub's Skills | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | 13,340 | MIT | Interface detail: typography, layout, color, motion, accessibility, copy, polish, plus review and stress-test tools | Installed 14 of 16 (below) |
+| 6 | Frontend Slides | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | 33,582 | MIT | Animated HTML presentations, PPTX conversion, PDF export | Installed: `frontend-slides` |
+| 7 | Diagram Design | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | 78,048 | MIT | Editorial-quality HTML/SVG diagrams: flowcharts, sequences, state machines, architecture | Installed: `diagram-design` |
+| 8 | Archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | 102,656 | Apache 2.0 | Interactive diagrams of ideas, plans and codebases; PR explainers | Not installed: 25 MB and overlaps with Diagram Design. Install when a review needs codebase architecture diagrams |
+| 9 | AI Website Cloner | [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) | 40,408 | MIT | Rebuild a live page as working local code: content, assets, responsive layout, interactions | Installed: `clone-website` (the skill only, not the Next.js starter) |
+| 10 | Google Stitch Skills | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | 15,816 | Apache 2.0 | Google's skills for the Stitch design tool: generate designs, extract DESIGN.md, design systems, React/shadcn builds | Not installed: needs the Stitch MCP server, which isn't connected |
+
+Jakub's skills installed: `better-ui`, `better-typography`, `better-layout`, `better-colors`, `better-motion`, `better-writing`, `better-accessibility`, `better-interface` (a whole-screen review), `interface-review` (reviews a diff for UI regressions), `explain-interface` (how a site or effect was built), `break` (stress-test a component), `variant` (build options to pick from), `state-machine` (render every state), `build-design` (code from Figma or an image). Left out: `afk` (works on its own while you're away) and `upskill` (proposes hooks and automations for the project); both act beyond a review and need the user's go-ahead first.
+
+### When to reach for which
+
+| Job | First choice | Also good |
+| --- | --- | --- |
+| Review an existing screen | `better-interface` or `impeccable critique` | `unslop` audit, the checklists in this folder |
+| Pick a style, palette and fonts for a product | `ui-ux-pro-max` (search) | Taste type library, `visual-styles.md` |
+| Build a new landing page that doesn't look AI-made | `hallmark` or `design-taste-frontend` | `scroll-world` only when the client wants a 3D scroll film and has paid video credits |
+| Fix one layer (type, color, spacing, copy, motion, accessibility) | the matching `better-*` skill | Emil's motion skills for animation |
+| Copy a live site before redesigning it (like Forma) | `clone-website` | the manual copy + polish-layer method in `redesigns/forma-gym-companion` |
+| Present a review | `frontend-slides` | the Slides artifact type |
+| Diagram a user flow or system | `diagram-design` | Archify (not installed) |
