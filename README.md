@@ -8,6 +8,7 @@ UI, UX and website copy reviews.
 - [Anti-slop checklist](knowledge/anti-slop.md): why a site looks vibecoded, and the fix for each tell.
 - [Toolkit](knowledge/toolkit.md): Claude skills, sites and GitHub libraries for better UI.
 - [Visual styles](knowledge/visual-styles.md): named aesthetics for art direction.
+- [Brand systems](knowledge/brand-systems.md): 12 reference brand cards and the rules they share.
 
 ## Skills
 

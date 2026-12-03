@@ -1,0 +1,282 @@
+{
+  "source": "\"brands with taste\" brand-system cards, shared 3 December 2026. Values are the card author's reading of each brand, not official brand guidelines. Font names on the cards are sometimes free stand-ins. Check the brand's own guidelines before client work.",
+  "dna_note": "dna values are slider positions read off the card, 0 = left label, 100 = right label, approximate to about 5 points.",
+  "brands": [
+    {
+      "id": "wispr-flow", "name": "Wispr Flow", "site": "wisprflow.ai", "image": "brand-systems/01-wispr-flow.jpg",
+      "modes": ["Dark", "Lilac", "Cream"],
+      "ratio": [48, 22, 18, 12],
+      "colors": [
+        { "role": "canvas", "name": "Warm Ivory", "hex": "#FCFBF5", "tag": "BG-0" },
+        { "role": "mood", "name": "Butter Cream", "hex": "#FAF6D9", "tag": "warm" },
+        { "role": "muse", "name": "Soft Lilac", "hex": "#E7E1FA", "tag": "soft" },
+        { "role": "ink", "name": "Obsidian", "hex": "#141413", "tag": "AAA" }
+      ],
+      "type": {
+        "pairing": "Editorial serif + Figtree",
+        "display": { "size": 60, "weight": 500, "tracking": "-0.03em", "family": "editorial serif" },
+        "section": { "size": 26, "weight": 600, "tracking": "-0.02em" },
+        "body": { "size": 15, "weight": 400, "lineHeight": 1.55, "family": "Figtree" },
+        "meta": { "size": 11, "weight": 500, "tracking": "+0.06em", "style": "mono, uppercase, lilac" }
+      },
+      "buttons": ["Primary (black pill)", "Lilac", "Cream"],
+      "radius": { "chip": 6, "input": 12, "card": 18, "button": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 32 },
+      "tags": ["Machine + Muse", "Voice Rhythm", "Calm Notebook"],
+      "dna": { "quiet-loud": 25, "corporate-human": 92, "dark-light": 84, "sharp-fluid": 88 }
+    },
+    {
+      "id": "grok-build", "name": "Grok Build", "site": "ex-Cursor", "image": "brand-systems/02-grok-build.jpg",
+      "modes": ["Warm dark", "Light", "Flat"],
+      "ratio": [54, 24, 14, 8],
+      "colors": [
+        { "role": "canvas", "name": "Espresso", "hex": "#11100C", "tag": "warm" },
+        { "role": "panel", "name": "Umber", "hex": "#1F1C15", "tag": "OKLAB" },
+        { "role": "ink", "name": "Bone", "hex": "#F5F3EE", "tag": "AAA" },
+        { "role": "border", "name": "Warm Taupe", "hex": "#C7B299", "tag": "tint" }
+      ],
+      "type": {
+        "pairing": "Gothic + serif + mono",
+        "display": { "size": 58, "weight": 600, "tracking": "-0.04em", "family": "gothic sans" },
+        "section": { "size": 26, "weight": 400, "family": "editorial serif", "note": "story voice" },
+        "body": { "size": 14, "weight": 400, "lineHeight": 1.5, "family": "gothic sans", "note": "IDE body" },
+        "meta": { "size": 12, "weight": 400, "family": "Berkeley Mono", "style": "@BUILD · TUI" }
+      },
+      "buttons": ["Primary (bone fill)", "Surface", "Ghost"],
+      "radius": { "code": 4, "button": 7, "window": 10, "pill": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 24 },
+      "tags": ["Warm Dark", "Oklab Borders", "3-Font System"],
+      "dna": { "quiet-loud": 25, "playful-crafted": 90, "dark-light": 12, "cold-warmdark": 75 }
+    },
+    {
+      "id": "ramp", "name": "Ramp", "site": "ramp.com", "image": "brand-systems/03-ramp.jpg",
+      "modes": ["Paper", "Carbon", "Signal"],
+      "ratio": [48, 24, 20, 8],
+      "colors": [
+        { "role": "canvas", "name": "Paper", "hex": "#FDFDFC", "tag": "BG-0" },
+        { "role": "frame", "name": "Stone", "hex": "#F3F1EE", "tag": "BG-1" },
+        { "role": "ink", "name": "Carbon", "hex": "#1A1919", "tag": "AAA" },
+        { "role": "action", "name": "Ramp Yellow", "hex": "#E4F222", "tag": "8% CTA" }
+      ],
+      "type": {
+        "pairing": "TWK Lausanne + mono",
+        "display": { "size": 56, "weight": 400, "tracking": "-0.04em", "family": "TWK Lausanne" },
+        "section": { "size": 28, "weight": 400, "note": "two-tone heading, second phrase at 60% ink" },
+        "body": { "size": 15, "weight": 400, "lineHeight": 1.5, "family": "Lausanne", "note": "ledger body" },
+        "meta": { "size": 12, "weight": 500, "style": "tabular numbers ($4,820.00)" }
+      },
+      "buttons": ["Primary (yellow)", "Carbon", "Stone"],
+      "radius": { "tag": 4, "button": 8, "card": 12, "pill": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 24 },
+      "tags": ["Weight 400", "8% Yellow Rule", "Two-Tone Type"],
+      "dna": { "quiet-loud": 22, "playful-institutional": 88, "dark-light": 86, "soft-clinical": 84 }
+    },
+    {
+      "id": "mercury", "name": "Mercury", "site": "mercury.com", "image": "brand-systems/04-mercury.jpg",
+      "modes": ["Night", "Indigo", "Mist"],
+      "ratio": [50, 22, 16, 12],
+      "colors": [
+        { "role": "night", "name": "Deep Night", "hex": "#171721", "tag": "BG-0" },
+        { "role": "primary", "name": "Indigo", "hex": "#5266EB", "tag": "CTA" },
+        { "role": "glow", "name": "Periwinkle", "hex": "#9CB4E8", "tag": "soft" },
+        { "role": "ink", "name": "Mist", "hex": "#EDEDF3", "tag": "AAA" }
+      ],
+      "type": {
+        "pairing": "Arcadia + Tiempos",
+        "display": { "size": 58, "weight": 420, "tracking": "-0.04em", "family": "Arcadia" },
+        "section": { "size": 28, "weight": 400, "family": "Tiempos", "note": "broadsheet serif, periwinkle" },
+        "body": { "size": 15, "weight": 400, "lineHeight": 1.55, "family": "Arcadia", "note": "banking body" },
+        "meta": { "size": 12, "weight": 400, "style": "tabular ($1,250,000.00)" }
+      },
+      "buttons": ["Primary (indigo pill)", "Frosted", "Mist"],
+      "radius": { "tag": 6, "input": 10, "card": 14, "button": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 32 },
+      "tags": ["Editorial Bank", "Atmospheric Dark", "Pill Actions"],
+      "dna": { "quiet-loud": 23, "editorial-utilitarian": 33, "dark-light": 13, "sharp-calm": 72 }
+    },
+    {
+      "id": "lovable", "name": "Lovable", "site": "lovable.dev", "image": "brand-systems/05-lovable.jpg",
+      "modes": ["Paper", "Dark", "Pink"],
+      "ratio": [52, 22, 14, 12],
+      "colors": [
+        { "role": "paper", "name": "Warm White", "hex": "#FCFBF8", "tag": "BG-0" },
+        { "role": "carbon", "name": "Carbon", "hex": "#1C1C1C", "tag": "AAA" },
+        { "role": "heart", "name": "Magenta", "hex": "#FF0178", "tag": "gradient" },
+        { "role": "spark", "name": "Electric Blue", "hex": "#4B73FF", "tag": "gradient" }
+      ],
+      "type": {
+        "pairing": "Camera Plain + Inter",
+        "display": { "size": 58, "weight": 700, "tracking": "-0.04em", "family": "Camera Plain" },
+        "section": { "size": 26, "weight": 600, "tracking": "-0.03em" },
+        "body": { "size": 15, "weight": 400, "lineHeight": 1.5, "family": "Inter", "note": "builder UI" },
+        "meta": { "size": 11, "weight": 500, "tracking": "+0.06em", "style": "mono, uppercase, magenta (PROMPT)" }
+      },
+      "buttons": ["Primary (black)", "Gradient (orange to magenta to blue)", "Soft"],
+      "radius": { "chip": 8, "input": 14, "card": 20, "button": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 32 },
+      "tags": ["Warm Paper", "Heart Spectrum", "Creator Energy"],
+      "dna": { "quiet-energetic": 82, "cold-warm": 78, "dark-light": 75, "sharp-rounded": 88 }
+    },
+    {
+      "id": "granola", "name": "Granola", "site": "granola.ai", "image": "brand-systems/06-granola.jpg",
+      "modes": ["Olive", "Forest", "Paper"],
+      "ratio": [52, 22, 16, 10],
+      "colors": [
+        { "role": "primary", "name": "Granola", "hex": "#B2C248", "tag": "olive" },
+        { "role": "ink", "name": "Charcoal", "hex": "#292929", "tag": "AAA" },
+        { "role": "paper", "name": "Oat", "hex": "#F7F7F2", "tag": "BG-1" },
+        { "role": "pop", "name": "Sun", "hex": "#FEBE29", "tag": "tag" }
+      ],
+      "type": {
+        "pairing": "Quadrant + Melange",
+        "display": { "size": 68, "weight": 500, "tracking": "-0.02em", "family": "Quadrant (serif)" },
+        "section": { "size": 28, "weight": 500, "tracking": "-0.02em" },
+        "body": { "size": 16, "weight": 400, "lineHeight": 1.55, "family": "Melange", "note": "notes body" },
+        "meta": { "size": 11, "weight": 500, "tracking": "+0.06em", "style": "mono, uppercase, olive" }
+      },
+      "buttons": ["Primary (olive pill)", "Dark", "Paper"],
+      "radius": { "image": 4, "input": 10, "card": 16, "button": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 32 },
+      "tags": ["Gorpcore UI", "Calm Notepad", "Warm Human"],
+      "dna": { "quiet-loud": 28, "corporate-human": 93, "dark-light": 88, "sharp-soft": 80 }
+    },
+    {
+      "id": "stripe", "name": "Stripe", "site": "stripe.com", "image": "brand-systems/07-stripe.jpg",
+      "modes": ["Blurple", "Slate", "Light"],
+      "ratio": [46, 26, 18, 10],
+      "colors": [
+        { "role": "primary", "name": "Blurple", "hex": "#635BFF", "tag": "4.8:1" },
+        { "role": "slate", "name": "Deep Navy", "hex": "#0A2540", "tag": "AAA" },
+        { "role": "mesh", "name": "Cyan", "hex": "#00D4FF", "tag": "accent" },
+        { "role": "canvas", "name": "Ice Gray", "hex": "#F6F9FC", "tag": "BG-1" }
+      ],
+      "type": {
+        "pairing": "Söhne + JetBrains Mono",
+        "display": { "size": 64, "weight": 700, "tracking": "-0.04em", "family": "Söhne" },
+        "section": { "size": 28, "weight": 600, "tracking": "-0.03em" },
+        "body": { "size": 15, "weight": 400, "lineHeight": 1.55, "family": "Söhne", "note": "API body" },
+        "meta": { "size": 12, "weight": 500, "family": "JetBrains Mono", "style": "code (POST /V1/CHARGES)" }
+      },
+      "buttons": ["Primary (blurple pill)", "Slate", "Outline"],
+      "radius": { "code": 4, "input": 8, "card": 12, "button": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 32 },
+      "tags": ["Diagonal Mesh", "API Craft", "Crisp Elevation"],
+      "dna": { "quiet-expressive": 64, "playful-institutional": 78, "dark-light": 74, "soft-precise": 92 }
+    },
+    {
+      "id": "hq", "name": "HQ", "site": "hqforwork.com", "image": "brand-systems/08-hq.jpg",
+      "modes": ["Gradient", "Dark", "Light"],
+      "ratio": [54, 22, 14, 10],
+      "colors": [
+        { "role": "canvas", "name": "Obsidian", "hex": "#0B0B0E", "tag": "BG-0" },
+        { "role": "start", "name": "Indigo", "hex": "#4F46E5", "tag": "gradient" },
+        { "role": "mid", "name": "Violet", "hex": "#A855F7", "tag": "gradient" },
+        { "role": "end", "name": "Rose", "hex": "#F472B6", "tag": "gradient" }
+      ],
+      "type": {
+        "pairing": "Inter + JetBrains Mono",
+        "display": { "size": 54, "weight": 700, "tracking": "-0.04em", "family": "Inter" },
+        "section": { "size": 26, "weight": 600, "tracking": "-0.03em" },
+        "body": { "size": 15, "weight": 400, "lineHeight": 1.5, "family": "Inter", "note": "system body" },
+        "meta": { "size": 12, "weight": 500, "family": "JetBrains Mono", "style": "CLI (NPX · CREATE-HQ), violet" }
+      },
+      "buttons": ["Primary (indigo to rose gradient)", "Dark", "CLI"],
+      "radius": { "code": 4, "button": 8, "card": 12, "badge": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 24 },
+      "tags": ["Infra Minimal", "Spectrum Mark", "CLI Native"],
+      "dna": { "quiet-loud": 35, "playful-technical": 86, "dark-light": 16, "soft-sharp": 78 }
+    },
+    {
+      "id": "whop", "name": "Whop", "site": "whop.com", "image": "brand-systems/09-whop.jpg",
+      "modes": ["Primary", "Dark", "Mono"],
+      "ratio": [45, 30, 15, 10],
+      "colors": [
+        { "role": "primary", "name": "Vermilion", "hex": "#FA4616", "tag": "4.1:1" },
+        { "role": "ink", "name": "Charcoal", "hex": "#141414", "tag": "AAA" },
+        { "role": "surface", "name": "Stone", "hex": "#EAE8E3", "tag": "BG-2" },
+        { "role": "tint", "name": "Blush", "hex": "#FFF0EC", "tag": "soft" }
+      ],
+      "type": {
+        "pairing": "Acid Grotesk + Inter",
+        "display": { "size": 56, "weight": 800, "tracking": "-0.05em", "family": "Acid Grotesk" },
+        "section": { "size": 28, "weight": 700, "tracking": "-0.03em" },
+        "body": { "size": 15, "weight": 500, "lineHeight": 1.45, "family": "Inter" },
+        "meta": { "size": 11, "weight": 500, "tracking": "+0.08em", "style": "mono, uppercase, vermilion" }
+      },
+      "buttons": ["Primary (vermilion)", "Secondary (black)", "Outline"],
+      "radius": { "badge": 4, "button": 9, "card": 14, "pill": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 32 },
+      "tags": ["Vermilion Accent", "High Contrast", "Zero Gradients"],
+      "dna": { "quiet-loud": 88, "corporate-street": 82, "dark-light": 68, "soft-sharp": 78 }
+    },
+    {
+      "id": "notion", "name": "Notion", "site": "notion.so", "image": "brand-systems/10-notion.jpg",
+      "modes": ["Page", "Inverse", "Cream"],
+      "ratio": [62, 20, 14, 4],
+      "colors": [
+        { "role": "page", "name": "Pure", "hex": "#FFFFFF", "tag": "BG-0" },
+        { "role": "sidebar", "name": "Cream", "hex": "#F7F6F3", "tag": "BG-1" },
+        { "role": "ink", "name": "Warm Ink", "hex": "#37352F", "tag": "AAA" },
+        { "role": "action", "name": "Notion Blue", "hex": "#0075DE", "tag": "AA" }
+      ],
+      "type": {
+        "pairing": "Notion Inter + serif",
+        "display": { "size": 64, "weight": 700, "tracking": "-0.04em", "family": "Inter" },
+        "section": { "size": 28, "weight": 500, "family": "serif", "note": "serif mode" },
+        "body": { "size": 16, "weight": 400, "lineHeight": 1.55, "family": "Inter", "note": "document body" },
+        "meta": { "size": 13, "weight": 400, "style": "inline code, red" }
+      },
+      "buttons": ["Primary (black)", "Accent (blue)", "Subtle"],
+      "radius": { "block": 4, "button": 6, "callout": 10, "tag": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 24 },
+      "tags": ["Blank Page", "Ink + Paper", "Warm Black"],
+      "dna": { "quiet-loud": 16, "minimal-dense": 30, "dark-light": 92, "soft-sharp": 54 }
+    },
+    {
+      "id": "linear", "name": "Linear", "site": "linear.app", "image": "brand-systems/11-linear.jpg",
+      "modes": ["Obsidian", "Indigo", "Light"],
+      "ratio": [52, 24, 14, 10],
+      "colors": [
+        { "role": "void", "name": "Obsidian", "hex": "#08090A", "tag": "BG-0" },
+        { "role": "panel", "name": "Elevated", "hex": "#15171C", "tag": "BG-1" },
+        { "role": "accent", "name": "Indigo", "hex": "#5E6AD2", "tag": "AA" },
+        { "role": "ink", "name": "Mercury", "hex": "#F7F8F8", "tag": "AAA" }
+      ],
+      "type": {
+        "pairing": "Inter Var + Berkeley Mono",
+        "display": { "size": 56, "weight": 590, "tracking": "-0.04em", "family": "Inter Var" },
+        "section": { "size": 24, "weight": 510, "tracking": "-0.03em" },
+        "body": { "size": 14, "weight": 400, "lineHeight": 1.5, "family": "Inter" },
+        "meta": { "size": 11, "weight": 400, "tracking": "+0.06em", "family": "Berkeley Mono", "style": "uppercase, indigo" }
+      },
+      "buttons": ["Primary (indigo)", "Glass", "Ghost"],
+      "radius": { "keycap": 4, "button": 7, "panel": 12, "pill": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 24 },
+      "tags": ["Hairline 1px", "Weight 510", "Dark Native"],
+      "dna": { "quiet-loud": 20, "playful-engineered": 92, "dark-light": 8, "soft-sharp": 86 }
+    },
+    {
+      "id": "anthropic", "name": "Anthropic", "site": "anthropic.com", "image": "brand-systems/12-anthropic.jpg",
+      "modes": ["Primary", "Terracotta", "Paper"],
+      "ratio": [48, 26, 16, 10],
+      "colors": [
+        { "role": "canvas", "name": "Cream", "hex": "#FAF9F5", "tag": "BG-1" },
+        { "role": "ink", "name": "Charcoal", "hex": "#141413", "tag": "AAA" },
+        { "role": "accent", "name": "Terracotta", "hex": "#D97757", "tag": "3.4:1" },
+        { "role": "surface", "name": "Sand", "hex": "#E8E6DC", "tag": "BG-2" }
+      ],
+      "type": {
+        "pairing": "Lora + Poppins",
+        "display": { "size": 52, "weight": 500, "tracking": "-0.02em", "family": "Lora" },
+        "section": { "size": 26, "weight": 600, "tracking": "-0.02em", "family": "Poppins" },
+        "body": { "size": 16, "weight": 400, "lineHeight": 1.6, "family": "Lora", "note": "editorial body" },
+        "meta": { "size": 11, "weight": 500, "tracking": "+0.08em", "style": "mono, uppercase, terracotta" }
+      },
+      "buttons": ["Primary (black)", "Accent (terracotta)", "Outline"],
+      "radius": { "tag": 6, "button": 10, "card": 16, "pill": 999 },
+      "spacing": { "base": 4, "scale": [4, 8, 16, 24, 32, 48], "signature": 32 },
+      "tags": ["Warm Paper", "Editorial Serif", "Bookish Calm"],
+      "dna": { "quiet-loud": 22, "editorial-techy": 17, "dark-light": 82, "soft-sharp": 36 }
+    }
+  ]
+}

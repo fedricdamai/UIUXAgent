@@ -10,6 +10,7 @@ Read these before any review:
 - [knowledge/anti-slop.md](knowledge/anti-slop.md): 30+ tells that make a site look AI-made, each with a fix, plus a prompt block to paste.
 - [knowledge/toolkit.md](knowledge/toolkit.md): Claude skills, sites and GitHub libraries to recommend, and what each one fixes.
 - [knowledge/visual-styles.md](knowledge/visual-styles.md): named aesthetics to use as art direction instead of the AI default look.
+- [knowledge/brand-systems.md](knowledge/brand-systems.md): 12 one-page brand systems (Linear, Stripe, Ramp, Notion, Anthropic and more) with colour ratios, type scales, radius ladders, spacing and brand DNA sliders, plus a brand-card template. Data for scripts: [knowledge/brand-systems.json](knowledge/brand-systems.json).
 
 ## Skills installed in this repo
 
@@ -18,7 +19,7 @@ Full list, versions and licenses: [.claude/skills/SOURCES.md](.claude/skills/SOU
 | Job | Skill |
 | --- | --- |
 | Review a site or app screen for UX and visual quality | `better-interface` or `impeccable` (`critique`, `audit`) plus the checklists above |
-| Pick a style, palette and fonts for a product | `ui-ux-pro-max` (run its `scripts/search.py "<product>" --design-system`) |
+| Pick a style, palette and fonts for a product | `ui-ux-pro-max` (run its `scripts/search.py "<product>" --design-system`), then fill the brand-card template in `knowledge/brand-systems.md` and compare against the closest reference brands |
 | Fix one layer: type, layout, color, motion, copy, accessibility, polish | `better-typography`, `better-layout`, `better-colors`, `better-motion`, `better-writing`, `better-accessibility`, `better-ui` |
 | Copy a live site before redesigning it | `clone-website` |
 | Present a review or diagram a flow | `frontend-slides`, `diagram-design` |
