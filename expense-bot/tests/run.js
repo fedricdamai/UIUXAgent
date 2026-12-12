@@ -110,6 +110,77 @@ test('connectTelegram sets the webhook with the secret and installs timers', () 
   assert.deepStrictEqual(env.triggers.map((t) => t.getHandlerFunction()), ['dailyReport']);
 });
 
+console.log('\nMenu setup (no Script Properties needed)');
+const GOOD_TOKEN = '123456789:' + 'A'.repeat(35);
+const EXEC = 'https://script.google.com/macros/s/AKfycbx_abc-123/exec';
+test('onOpen adds the 🤖 Expense Bot menu', () => {
+  const env = load({ props: { BOT_TOKEN: '', WEB_APP_URL: '' } });
+  env.ctx.onOpen();
+  assert.strictEqual(env.ui.menus[0].name, '🤖 Expense Bot');
+  assert.deepStrictEqual(env.ui.menus[0].items.map((i) => i[1]),
+    ['menuSetup', 'menuConnect', 'testNotification', 'sendAndroidGuide', 'menuToggleLanguage']);
+});
+test('menu 1 rejects a bad token and saves nothing', () => {
+  const env = load({ props: { BOT_TOKEN: '', WEB_APP_URL: '' }, uiAnswers: ['hello'] });
+  env.ctx.menuSetup();
+  assert.ok(/BotFather/.test(env.ui.alerts[0]));
+  assert.ok(!env.props.BOT_TOKEN);
+});
+test('menu 1 checks the token with Telegram, builds tabs, sets Jakarta time + Rupiah locale', () => {
+  const env = load({ props: { BOT_TOKEN: '', WEB_APP_URL: '' }, uiAnswers: ['  ' + GOOD_TOKEN + ' '] });
+  env.ctx.menuSetup();
+  assert.strictEqual(env.props.BOT_TOKEN, GOOD_TOKEN);
+  assert.strictEqual(env.props.BOT_USERNAME, 'my_stash_bot');
+  assert.ok(env.ss.getSheetByName('Aturan Kategori'));
+  assert.strictEqual(env.ss.tz, 'Asia/Jakarta');
+  assert.strictEqual(env.ss.locale, 'id_ID');
+  assert.ok(env.ui.alerts[0].includes('@my_stash_bot') && env.ui.alerts[0].includes('Web app'));
+});
+test('menu 2 uses the deployed URL when left empty, then connects Telegram', () => {
+  const env = load({ props: { BOT_TOKEN: GOOD_TOKEN, BOT_USERNAME: 'my_stash_bot', WEB_APP_URL: '' }, uiAnswers: [''], serviceUrl: EXEC });
+  env.ctx.setup();
+  env.ctx.menuConnect();
+  assert.ok(env.ui.prompts[0].text.includes(EXEC));
+  assert.strictEqual(env.props.WEB_APP_URL, EXEC);
+  assert.strictEqual(env.calls.find((c) => c.method === 'setWebhook').payload.url, EXEC + '?k=' + env.props.WEBHOOK_SECRET);
+  assert.ok(env.ui.alerts[0].includes('t.me/my_stash_bot'));
+});
+test('menu 2 refuses something that is not a web app URL', () => {
+  const env = load({ props: { BOT_TOKEN: GOOD_TOKEN, WEB_APP_URL: '' }, uiAnswers: ['https://docs.google.com/spreadsheets/d/x/edit'] });
+  env.ctx.setup();
+  env.ctx.menuConnect();
+  assert.ok(!env.props.WEB_APP_URL);
+  assert.ok(!env.calls.find((c) => c.method === 'setWebhook'));
+});
+
+console.log('\nAndroid');
+test('/start sends the welcome and then the MacroDroid guide with the private URL', () => {
+  const env = load();
+  env.ctx.setup();
+  msg(env, '/start');
+  const sent = env.calls.filter((c) => c.method === 'sendMessage').map((c) => c.payload.text);
+  assert.strictEqual(sent.length, 2);
+  const guide = sent[1];
+  assert.ok(guide.includes('MacroDroid') && guide.includes('Notification Received') && guide.includes('HTTP Request'));
+  assert.ok(guide.includes('<code>' + env.props.WEB_APP_URL + '?k=' + env.props.WEBHOOK_SECRET + '</code>'));
+  assert.ok(guide.includes('Unrestricted'));
+});
+test('/android resends the guide', () => {
+  const env = ready();
+  msg(env, '/android');
+  assert.ok(last(env, 'sendMessage').payload.text.startsWith('📱 <b>Pasang di Android</b>'));
+});
+test('MacroDroid plain-text body with Indonesian wallet notifications', () => {
+  const env = ready();
+  const send = (t) => env.ctx.doPost({ parameter: { k: env.props.WEBHOOK_SECRET }, postData: { contents: t } }).body;
+  assert.strictEqual(send('Pembayaran ke Kopi Kenangan sebesar Rp25.000 berhasil'), 'created');
+  assert.strictEqual(send('Pembayaran voucher game Rp50.000 berhasil di Codashop'), 'created');
+  assert.strictEqual(send('Diskon Rp50.000 khusus hari ini! Pakai voucher HEMAT'), 'ignored: not a payment');
+  assert.strictEqual(send('Kode OTP 482913 untuk pembayaran Rp150.000. Jangan berikan ke siapapun'), 'ignored: not a payment');
+  assert.strictEqual(send('Kamu menerima Rp100.000 dari Budi'), 'ignored: not a payment');
+  assert.deepStrictEqual(logRows(env).map((r) => r.desc), ['Kopi Kenangan', 'Codashop']);
+});
+
 console.log('\nSecurity');
 test('wrong secret is refused and nothing is sent', () => {
   const env = ready();

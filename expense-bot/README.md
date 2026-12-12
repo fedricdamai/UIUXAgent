@@ -27,68 +27,83 @@ bank email in Gmail (backup) ───────┼─> Apps Script web app �
 
 Extras: `/laporan` (today's report on demand), `/bulan` (month so far), English mode, Gmail scanning for when the phone misses a notification.
 
-## Setup (about 15 minutes)
+## Setup (about 10 minutes)
+
+Do steps 2 to 4 on a computer. The Apps Script editor is miserable on a phone.
 
 ### 1. Make the bot
 
 1. Open Telegram, message **@BotFather**, send `/newbot`.
-2. Pick a name and a username. Copy the token it gives you (`123456:ABC-...`). Keep it secret.
+2. Pick a name and a username. Copy the token it gives you (`123456789:AAH...`). Keep it secret.
 
-### 2. Make the spreadsheet
+### 2. Paste the code into a spreadsheet
 
-1. Create a new Google Sheet, for example `Expenses List 2026`.
-2. **File > Settings > Locale: Indonesia**, Time zone: `(GMT+07:00) Jakarta`. This makes amounts show as `Rp1.000`.
-3. **Extensions > Apps Script**. Delete what's in `Code.gs`, paste all of [`Code.gs`](Code.gs). Save.
-4. **Project Settings** (gear icon):
-   - Time zone: `(GMT+07:00) Jakarta`
-   - Script Properties, add `BOT_TOKEN` = the token from BotFather
-5. Back in the editor, pick `setup` in the function dropdown and click **Run**. Approve the permissions (it asks for Sheets, Gmail and external requests; Gmail is only used if you turn on step 6).
+1. Open a Google Sheet. Use `Expenses List 2026` if it's already in your Drive, or create a new one.
+2. **Extensions > Apps Script**. Delete everything in `Code.gs`, paste all of [`Code.gs`](Code.gs). Press **Ctrl+S**.
+3. Go back to the spreadsheet tab and **reload the page**. A **🤖 Expense Bot** menu appears next to Help.
 
-Your sheet now has `Aturan Kategori`, `Statistik`, this month's tab, and a hidden `_bot` log.
+### 3. Menu 1: set up the bot
 
-### 3. Put it online
+1. **🤖 Expense Bot > 1. Pasang bot**.
+2. Google asks for permission the first time: **Continue > pick your account > Advanced > Go to ... (unsafe) > Allow**. "Unsafe" only means Google hasn't reviewed a script you wrote yourself. It runs in your account and talks to Telegram, nothing else.
+3. Click **1. Pasang bot** again (the first click was used up by the permission screen). Paste the BotFather token.
 
-1. **Deploy > New deployment**. Type: **Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy.
-2. Copy the Web app URL (`https://script.google.com/macros/s/.../exec`).
-3. Script Properties, add `WEB_APP_URL` = that URL.
-4. Run `connectTelegram`. The log prints your **phone URL** (the web app URL plus `?k=` and a secret). You need it in step 5. Treat it like a password: anyone with it can add transactions.
-5. Open your bot in Telegram and send `/start`. The first chat to do this owns the bot. Everyone else gets ignored.
+The script checks the token with Telegram, builds every tab, and sets the sheet to Jakarta time and Rupiah formatting.
 
-Test it: run `testNotification` in the editor. A `🟡 Account Transfer · Rp1.000` card should appear in Telegram.
+### 4. Menu 2: put it online
 
-### 4. Connect your phone
+1. In the Apps Script tab: **Deploy > New deployment > ⚙ > Web app**. Execute as: **Me**. Who has access: **Anyone**. Click **Deploy** and copy the Web app URL.
+2. Back in the sheet: **🤖 Expense Bot > 2. Hubungkan ke Telegram**. Paste the URL, or leave it empty if the box already shows it.
 
-**iPhone (iOS 27 or later).** Shortcuts got a Notification trigger in iOS 27.
+### 5. On your Android phone
 
-1. Shortcuts > **Automation** > **+** > **Notification**.
-2. Choose the app: myBCA. Set it to **Run Immediately**.
-3. New blank automation. Add **Get Contents of URL**:
-   - URL: your phone URL from step 3
-   - Method: **POST**
-   - Request Body: **JSON**, add field `text` = the notification's **Body** (the variable Shortcuts offers from the trigger), and `title` = the notification **Title**
-4. Repeat for GoPay, DANA, ShopeePay, OVO, any app that pings you when money leaves.
+1. Open your bot in Telegram and send `/start`. The first chat to do this owns the bot. Everyone else gets ignored.
+2. The bot replies with the **Android guide, your private link already filled in**. Tap the link to copy it.
+3. Follow the guide (about 5 minutes):
+   - Install **MacroDroid** from the Play Store
+   - **Trigger:** Notification Received, ticking your bank and wallet apps (myBCA, GoPay, DANA, ShopeePay, OVO)
+   - **Action:** HTTP Request, POST to your link, body type `text/plain`, body = the **Notification text** magic text
+   - Allow Notification access
+   - Set MacroDroid's battery setting to **Unrestricted**. Xiaomi, Oppo, Vivo and Samsung kill background apps aggressively. Without this, cards stop arriving after a day or two.
+4. Pay for something small. A 🟡 card shows up. Tap a category. Check the sheet.
 
-Apple's forums report this trigger sometimes skips a notification without any error. That's why step 6 exists.
+Lost the guide? Send `/android` to the bot.
 
-**Android.** Easier, Android lets apps read notifications directly. Install **MacroDroid**, give it Notification Access, then:
+MacroDroid's free plan allows 5 macros. This uses one.
 
-- Trigger: **Notification Received**, pick your bank and wallet apps
-- Action: **HTTP Request**, POST to your phone URL, body `{"text":"[notification]","title":"[app_name]"}`, content type `application/json`
+### iPhone instead (iOS 27 or later)
 
-**Anything else that can make a web request** works too. Send `POST` with JSON `{"text": "You spent IDR 1,000.00 at Indomaret."}`, or open `PHONE_URL&text=...` with a GET.
+Send `/start`, then build a Shortcuts automation:
 
-### 5. Daily report
+1. **Automation > + > Notification**, pick the app, **Run Immediately**.
+2. Action **Get Contents of URL**: your private link (from `/android`), Method **POST**, Request Body **JSON**, field `text` = the notification's **Body**.
+3. Repeat for each bank and wallet app.
 
-`connectTelegram` already installed it. It arrives between about 23:35 and 23:59 (Google runs timers within a 15-minute window). Change the hour in `installTriggers()` if you want it earlier.
+Apple's forums report this trigger sometimes skips a notification without any error, so also turn on the Gmail backup below.
 
-### 6. Gmail backup (optional, recommended on iPhone)
+### Anything else
+
+Anything that can make a web request works: `POST` plain text or JSON `{"text": "You spent IDR 1,000.00 at Indomaret."}` to your private link.
+
+### Daily report
+
+Installed by menu 2. It arrives between about 23:35 and 23:59 (Google runs timers within a 15-minute window).
+
+### Gmail backup (optional)
 
 Bank emails catch whatever the phone missed. If both arrive, they merge into one card.
 
-1. Find the sender of your bank's transaction emails in Gmail.
-2. Script Properties, add `GMAIL_QUERY`, for example `from:(bca.co.id OR gojek.com OR dana.id)`. Check the real sender addresses in your inbox first.
-3. Optional: `EMAIL_SOURCE_LABEL` = `Transfer myBCA` to make the card say exactly that.
-4. Run `connectTelegram` again to install the 5-minute Gmail timer.
+1. Apps Script > **Project Settings > Script Properties**, add `GMAIL_QUERY`, for example `from:(bca.co.id OR gojek.com OR dana.id)`. Check the real sender addresses in your inbox first.
+2. Optional: `EMAIL_SOURCE_LABEL` = `Transfer myBCA` to make the card say exactly that.
+3. Run menu 2 again to install the 5-minute Gmail timer.
+
+### What gets ignored
+
+- **Money coming in:** "Kamu menerima Rp100.000"
+- **OTP codes:** "Kode OTP ... Jangan berikan"
+- **Ads:** "Diskon Rp50.000!". A real payment that mentions a voucher still gets through, because it also says "berhasil" or "pembayaran".
+
+Anything else that slips through: tap 🚫 Skip.
 
 ## Using it
 
@@ -98,19 +113,24 @@ Bank emails catch whatever the phone missed. If both arrive, they merge into one
 | Reply to a card with text | Renamed, in Telegram and in the sheet |
 | `/add 25000 nasi goreng` | Manual card (works with `25rb`, `25k`, `1,5jt`, `Rp 25.000`) |
 | `/laporan` | Today's report now |
+| `/android` | The Android setup guide again |
 | `/bulan` | This month so far, with budget left |
 
 Change categories, emojis and budgets in the **Aturan Kategori** tab, up to 12 categories. Leave a budget empty for categories you don't want tracked against a limit (like Monthly Bills in the video). Buttons and reports update on the next card. A category added mid-month gets its own column in the current tab the first time you use it.
 
-## Script Properties
+## Script Properties (advanced)
+
+The menu fills in everything you need. These are for tweaking.
 
 | Name | Required | What it does |
 | --- | --- | --- |
-| `BOT_TOKEN` | yes | From @BotFather |
-| `WEB_APP_URL` | yes | Your web app URL |
+| `BOT_TOKEN` | auto | Saved by menu 1 |
+| `WEB_APP_URL` | auto | Saved by menu 2 |
 | `WEBHOOK_SECRET` | auto | Created by `setup` |
 | `OWNER_CHAT_ID` | auto | Set by your first `/start`. Delete it to hand the bot to another chat |
-| `LANG` | no | `id` (default, same text as the video) or `en` |
+| `LANG` | no | `id` (default, same text as the video) or `en`. The menu has a switch |
+| `TIMEZONE` | no | Default `Asia/Jakarta` |
+| `KEEP_LOCALE` | no | Set to `1` to stop menu 1 from switching the sheet to Indonesian number format |
 | `GMAIL_QUERY` | no | Turns on Gmail scanning |
 | `EMAIL_SOURCE_LABEL` | no | Source text for email transactions |
 | `MERGE_WINDOW_MIN` | no | Minutes to treat phone + email as one payment. Default 30 |
@@ -122,9 +142,12 @@ Save, then **Deploy > Manage deployments > pencil > Version: New version > Deplo
 
 ## When something breaks
 
-- **No card shows up.** Run `testNotification`. If that works, the phone isn't reaching the URL: check the `?k=` part is there. If it doesn't, open **Executions** in the Apps Script sidebar for the error.
+- **No card shows up.** Use **🤖 Expense Bot > Kirim transaksi tes**. If that card arrives, the phone isn't reaching the link: in MacroDroid, long-press the macro > **Test macro**, and check the `?k=` part of the URL survived the copy. If the test card doesn't arrive, open **Executions** in the Apps Script sidebar for the error.
+- **Cards stop after a day.** Android killed MacroDroid. Set its battery setting to Unrestricted and turn off any "auto-optimise" or "deep sleep" for it.
+- **The menu doesn't show.** Reload the spreadsheet. Still nothing: in Apps Script, pick `onOpen` and click Run once.
 - **Buttons do nothing.** Run `connectTelegram` again, then check the log line with `getWebhookInfo`: `last_error_message` tells you what Telegram saw.
 - **Telegram says the bot is linked to another account.** Someone else sent `/start` first. Delete `OWNER_CHAT_ID` in Script Properties and send `/start` again.
+- **Amounts show as 1,000 instead of Rp1.000.** Menu 1 sets the sheet to Indonesian format. Run it again, or File > Settings > Locale: Indonesia.
 - **Buttons aren't blue and red.** Button colors need a Telegram app from February 2026 or newer. Older apps show them grey. Everything still works.
 
 ## How it differs from the video
@@ -143,4 +166,4 @@ The video blurred some of the sheet, so a few calls were mine:
 node tests/run.js
 ```
 
-30 tests run the real `Code.gs` against fake Sheets, Telegram and Gmail, including the video's daily report numbers, matched line by line.
+38 tests run the real `Code.gs` against fake Sheets, Telegram and Gmail, including the video's daily report numbers, matched line by line.

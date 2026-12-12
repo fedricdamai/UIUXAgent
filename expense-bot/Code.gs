@@ -38,6 +38,20 @@ var DEFAULT_MERGE_WINDOW_MIN = 30;
 /** Words that mean money came IN. Those notifications are ignored. */
 var INCOMING_WORDS = /(you received|received from|kamu menerima|anda menerima|menerima transfer|dana masuk|uang masuk|saldo masuk|transfer masuk|incoming transfer|cashback)/i;
 
+/** OTP messages often quote an amount. Always ignored. */
+var OTP_WORDS = /(\botp\b|kode verifikasi|verification code|jangan berikan|do not share)/i;
+
+/** Ads mention Rupiah too. Ignored unless the text also says a payment happened. */
+var PROMO_WORDS = /(promo|diskon|discount|voucher|kupon|coupon|gratis ongkir|flash sale|hemat hingga|potongan)/i;
+var PAID_WORDS = /(berhasil|sukses|you spent|you paid|paid|pembayaran|kamu bayar|telah membayar|transfer ke|debit|terdebet)/i;
+
+function isNotPayment_(text) {
+  return INCOMING_WORDS.test(text) || OTP_WORDS.test(text) || (PROMO_WORDS.test(text) && !PAID_WORDS.test(text));
+}
+
+/** Your time zone. Override with the TIMEZONE script property. */
+var DEFAULT_TIMEZONE = 'Asia/Jakarta';
+
 // ============================================================================
 // 2. Text (Bahasa Indonesia by default, set script property LANG=en for English)
 // ============================================================================
@@ -76,7 +90,8 @@ var STRINGS = {
     help: 'Perintah:\n' +
       '/add 25000 nasi goreng  catat manual (bisa 25rb, 1,5jt)\n' +
       '/laporan  laporan hari ini\n' +
-      '/bulan  ringkasan bulan ini\n\n' +
+      '/bulan  ringkasan bulan ini\n' +
+      '/android  panduan pasang di Android\n\n' +
       'Balas (reply) kartu transaksi dengan teks untuk ganti namanya.',
     addUsage: 'Format: /add 25000 nasi goreng',
     renamed: '✏️',
@@ -84,6 +99,46 @@ var STRINGS = {
     cmdReport: 'Laporan hari ini',
     cmdMonth: 'Ringkasan bulan ini',
     cmdHelp: 'Bantuan',
+    cmdAndroid: 'Panduan pasang di Android',
+    menuSetup: '1. Pasang bot',
+    menuConnect: '2. Hubungkan ke Telegram',
+    menuTest: 'Kirim transaksi tes',
+    menuAndroid: 'Kirim panduan Android ke Telegram',
+    menuLang: 'Ganti bahasa (Indonesia / English)',
+    langNow: 'Bahasa: Indonesia. Muat ulang halaman untuk melihat menu baru.',
+    setupTitle: 'Langkah 1 dari 2',
+    setupAsk: 'Tempel token bot dari @BotFather (contoh 123456789:AAH...):',
+    setupBadToken: 'Token tidak dikenali Telegram. Cek lagi di @BotFather, salin semuanya, lalu coba lagi.',
+    setupDone: function (u) {
+      return 'Bot @' + u + ' tersambung dan semua tab sudah dibuat.\n\n' +
+        'Sekarang buka tab Apps Script:\n' +
+        'Deploy > New deployment > ikon ⚙ > Web app\n' +
+        '• Execute as: Me\n• Who has access: Anyone\n' +
+        'Klik Deploy, salin Web app URL, lalu kembali ke sini: menu 🤖 Expense Bot > 2.';
+    },
+    needSetup: 'Jalankan dulu menu 🤖 Expense Bot > 1.',
+    connectTitle: 'Langkah 2 dari 2',
+    connectAsk: 'Tempel Web app URL (berakhiran /exec):',
+    connectGuess: 'Atau biarkan kosong untuk memakai:',
+    connectBadUrl: 'Itu bukan Web app URL. Bentuknya https://script.google.com/macros/s/.../exec',
+    connectDone: function (u) {
+      return 'Beres! Buka t.me/' + u + ' di HP lalu kirim /start.\n\n' +
+        'Bot akan mengirim panduan Android lengkap dengan link pribadimu.';
+    },
+    androidGuide: function (url) {
+      return '📱 <b>Pasang di Android</b> (5 menit, sekali saja)\n\n' +
+        '1. Install <b>MacroDroid</b> dari Play Store.\n\n' +
+        '2. Tap <b>Add Macro</b>.\n' +
+        '<b>Trigger</b>: Notifications > <b>Notification Received</b> > Select Application(s) > centang aplikasi bank dan e-wallet kamu (myBCA, GoPay, DANA, ShopeePay, OVO...) > Any content.\n\n' +
+        '3. <b>Action</b>: Connectivity > <b>HTTP Request</b>\n' +
+        '• Method: <b>POST</b>\n' +
+        '• URL (tap untuk salin):\n<code>' + esc_(url) + '</code>\n' +
+        '• Body / Content: tipe <b>text/plain</b>, lalu tap tombol magic text dan pilih <b>Notification text</b>.\n\n' +
+        '4. Simpan macro. Izinkan <b>Notification access</b> saat diminta.\n\n' +
+        '5. Settings HP > Apps > MacroDroid > Battery > <b>Unrestricted</b> (atau "No restrictions"). Tanpa ini, HP bisa mematikan MacroDroid diam-diam.\n\n' +
+        'Tes: bayar apa saja, atau di MacroDroid tekan lama macro-nya > Test macro. Kartu 🟡 akan muncul di sini.\n\n' +
+        '🔒 Link di atas seperti password. Jangan dibagikan.';
+    },
     days: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'],
     months: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
       'Agustus', 'September', 'Oktober', 'November', 'Desember'],
@@ -125,7 +180,8 @@ var STRINGS = {
     help: 'Commands:\n' +
       '/add 25000 fried rice  log by hand (25k and 1.5jt work too)\n' +
       '/laporan  today\'s report\n' +
-      '/bulan  this month\'s summary\n\n' +
+      '/bulan  this month\'s summary\n' +
+      '/android  Android setup guide\n\n' +
       'Reply to a card with text to rename it.',
     addUsage: 'Format: /add 25000 fried rice',
     renamed: '✏️',
@@ -133,6 +189,46 @@ var STRINGS = {
     cmdReport: 'Today\'s report',
     cmdMonth: 'This month\'s summary',
     cmdHelp: 'Help',
+    cmdAndroid: 'Android setup guide',
+    menuSetup: '1. Set up bot',
+    menuConnect: '2. Connect to Telegram',
+    menuTest: 'Send a test transaction',
+    menuAndroid: 'Send Android guide to Telegram',
+    menuLang: 'Switch language (Indonesia / English)',
+    langNow: 'Language: English. Reload the page to see the new menu.',
+    setupTitle: 'Step 1 of 2',
+    setupAsk: 'Paste the bot token from @BotFather (looks like 123456789:AAH...):',
+    setupBadToken: 'Telegram doesn\'t recognise that token. Copy all of it again from @BotFather and retry.',
+    setupDone: function (u) {
+      return 'Bot @' + u + ' is linked and every tab is built.\n\n' +
+        'Now open the Apps Script tab:\n' +
+        'Deploy > New deployment > ⚙ icon > Web app\n' +
+        '• Execute as: Me\n• Who has access: Anyone\n' +
+        'Click Deploy, copy the Web app URL, come back here: 🤖 Expense Bot menu > 2.';
+    },
+    needSetup: 'Run 🤖 Expense Bot menu > 1 first.',
+    connectTitle: 'Step 2 of 2',
+    connectAsk: 'Paste the Web app URL (ends in /exec):',
+    connectGuess: 'Or leave it empty to use:',
+    connectBadUrl: 'That\'s not a Web app URL. It looks like https://script.google.com/macros/s/.../exec',
+    connectDone: function (u) {
+      return 'Done! Open t.me/' + u + ' on your phone and send /start.\n\n' +
+        'The bot replies with the Android guide, your private link already filled in.';
+    },
+    androidGuide: function (url) {
+      return '📱 <b>Android setup</b> (5 minutes, once)\n\n' +
+        '1. Install <b>MacroDroid</b> from the Play Store.\n\n' +
+        '2. Tap <b>Add Macro</b>.\n' +
+        '<b>Trigger</b>: Notifications > <b>Notification Received</b> > Select Application(s) > tick your bank and wallet apps (myBCA, GoPay, DANA, ShopeePay, OVO...) > Any content.\n\n' +
+        '3. <b>Action</b>: Connectivity > <b>HTTP Request</b>\n' +
+        '• Method: <b>POST</b>\n' +
+        '• URL (tap to copy):\n<code>' + esc_(url) + '</code>\n' +
+        '• Body / Content: type <b>text/plain</b>, then tap the magic text button and pick <b>Notification text</b>.\n\n' +
+        '4. Save the macro. Allow <b>Notification access</b> when asked.\n\n' +
+        '5. Phone Settings > Apps > MacroDroid > Battery > <b>Unrestricted</b>. Skip this and your phone may quietly kill MacroDroid.\n\n' +
+        'Test: pay for anything, or long-press the macro in MacroDroid > Test macro. A 🟡 card shows up here.\n\n' +
+        '🔒 Treat that link like a password. Don\'t share it.';
+    },
     days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     months: ['January', 'February', 'March', 'April', 'May', 'June', 'July',
       'August', 'September', 'October', 'November', 'December'],
@@ -154,6 +250,8 @@ var STRINGS = {
 function setup() {
   var ss = ss_();
   if (!prop_('WEBHOOK_SECRET')) setProp_('WEBHOOK_SECRET', Utilities.getUuid().replace(/-/g, ''));
+  ss.setSpreadsheetTimeZone(tz_());
+  if (!prop_('KEEP_LOCALE')) ss.setSpreadsheetLocale('id_ID'); // Rp1.000 with dots
   ensureRulesSheet_();
   logSheet_();
   ensureMonthSheet_(new Date());
@@ -183,6 +281,7 @@ function connectTelegram() {
       { command: 'add', description: t_('cmdAdd') },
       { command: 'laporan', description: t_('cmdReport') },
       { command: 'bulan', description: t_('cmdMonth') },
+      { command: 'android', description: t_('cmdAndroid') },
       { command: 'help', description: t_('cmdHelp') },
     ],
   });
@@ -207,12 +306,78 @@ function installTriggers() {
 
 /** Prints the URL your phone should send notifications to. */
 function showPhoneUrl() {
-  console.log(prop_('WEB_APP_URL') + '?k=' + prop_('WEBHOOK_SECRET'));
+  console.log(phoneUrl_());
 }
 
 /** Sends a fake myBCA notification through the whole flow. */
 function testNotification() {
   handleIngest_({ text: 'You spent IDR 1,000.00 at Account Transfer.', title: 'myBCA' });
+}
+
+
+// ============================================================================
+// 3b. The "🤖 Expense Bot" menu in the spreadsheet (no Script Properties needed)
+// ============================================================================
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('🤖 Expense Bot')
+    .addItem(t_('menuSetup'), 'menuSetup')
+    .addItem(t_('menuConnect'), 'menuConnect')
+    .addSeparator()
+    .addItem(t_('menuTest'), 'testNotification')
+    .addItem(t_('menuAndroid'), 'sendAndroidGuide')
+    .addItem(t_('menuLang'), 'menuToggleLanguage')
+    .addToUi();
+}
+
+/** Menu 1: asks for the BotFather token, checks it, builds the tabs. */
+function menuSetup() {
+  var ui = SpreadsheetApp.getUi();
+  var res = ui.prompt(t_('setupTitle'), t_('setupAsk'), ui.ButtonSet.OK_CANCEL);
+  if (res.getSelectedButton() !== ui.Button.OK) return;
+  var token = res.getResponseText().trim();
+  var me = /^\d+:[\w-]{20,}$/.test(token) ? tgWith_(token, 'getMe', {}) : null;
+  if (!me) return ui.alert(t_('setupBadToken'));
+  setProp_('BOT_TOKEN', token);
+  setProp_('BOT_USERNAME', me.username);
+  setup();
+  ui.alert(t_('setupDone')(me.username));
+}
+
+/** Menu 2: saves the web app URL, points Telegram at it. */
+function menuConnect() {
+  var ui = SpreadsheetApp.getUi();
+  if (!prop_('BOT_TOKEN')) return ui.alert(t_('needSetup'));
+  var guess = '';
+  try { guess = ScriptApp.getService().getUrl() || ''; } catch (e) { guess = ''; }
+  if (!/\/exec$/.test(guess)) guess = '';
+  var ask = t_('connectAsk') + (guess ? '\n\n' + t_('connectGuess') + '\n' + guess : '');
+  var res = ui.prompt(t_('connectTitle'), ask, ui.ButtonSet.OK_CANCEL);
+  if (res.getSelectedButton() !== ui.Button.OK) return;
+  var url = res.getResponseText().trim() || guess;
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return ui.alert(t_('connectBadUrl'));
+  setProp_('WEB_APP_URL', url);
+  connectTelegram();
+  ui.alert(t_('connectDone')(prop_('BOT_USERNAME') || 'bot'));
+}
+
+function menuToggleLanguage() {
+  setProp_('LANG', prop_('LANG', 'id') === 'en' ? 'id' : 'en');
+  LANG_CACHE_ = null;
+  SpreadsheetApp.getUi().alert(t_('langNow'));
+  onOpen();
+  if (prop_('BOT_TOKEN') && prop_('WEB_APP_URL')) connectTelegram(); // refresh command names
+}
+
+/** Sends the MacroDroid steps to your Telegram chat, with your private URL filled in. */
+function sendAndroidGuide() {
+  var chatId = prop_('OWNER_CHAT_ID');
+  if (!chatId) return;
+  return send_(chatId, t_('androidGuide')(phoneUrl_()));
+}
+
+function phoneUrl_() {
+  return prop_('WEB_APP_URL') + '?k=' + prop_('WEBHOOK_SECRET');
 }
 
 // ============================================================================
@@ -272,7 +437,7 @@ function out_(text) {
 function handleIngest_(p) {
   var text = String(p.text || p.body || p.message || '').trim();
   var title = String(p.title || p.app || '').trim();
-  if (INCOMING_WORDS.test(text)) return 'ignored: incoming money';
+  if (isNotPayment_(text)) return 'ignored: not a payment';
 
   var amount = p.amount ? parseShorthand_(String(p.amount)) : NaN;
   var desc = p.desc ? String(p.desc) : '';
@@ -368,9 +533,11 @@ function handleMessage_(m) {
   if (/^\/start\b/.test(text)) {
     if (!owner) {
       setProp_('OWNER_CHAT_ID', chatId);
-      return send_(chatId, t_('welcome'));
+      owner = chatId;
     }
-    return send_(chatId, owner === chatId ? t_('welcome') : t_('notOwner'));
+    if (owner !== chatId) return send_(chatId, t_('notOwner'));
+    send_(chatId, t_('welcome'));
+    return sendAndroidGuide();
   }
   if (!owner || owner !== chatId) return; // Strangers get silence.
   if (!text) return;
@@ -387,6 +554,7 @@ function handleMessage_(m) {
   if (cmd === '/add' || cmd === '/tambah') return manualAdd_(chatId, args);
   if (cmd === '/laporan' || cmd === '/report' || cmd === '/hariini') return sendDailyReport_(new Date(), chatId);
   if (cmd === '/bulan' || cmd === '/month') return sendMonthSummary_(new Date(), chatId);
+  if (cmd === '/android') return sendAndroidGuide();
   if (cmd === '/help' || cmd === '/bantuan') return send_(chatId, t_('help'));
   // "25000 kopi" or "25rb kopi" without a command also works.
   if (/^(rp\.?\s*)?\d/i.test(text)) return manualAdd_(chatId, text);
@@ -649,7 +817,7 @@ function scanGmail() {
     th.getMessages().forEach(function (msg) {
       var body = msg.getPlainBody() || '';
       var subject = msg.getSubject() || '';
-      if (INCOMING_WORDS.test(subject + ' ' + body)) return;
+      if (isNotPayment_(subject + ' ' + body)) return;
       var parsed = parseEmail_(subject, body);
       if (!parsed) return;
       ingest_({
@@ -1061,8 +1229,11 @@ function store_findByMsg_(chatId, msgId) {
 // ============================================================================
 
 function tg_(method, payload) {
-  var token = prop_('BOT_TOKEN');
-  if (!token) throw new Error('BOT_TOKEN script property is missing.');
+  return tgWith_(prop_('BOT_TOKEN'), method, payload);
+}
+
+function tgWith_(token, method, payload) {
+  if (!token) throw new Error('No bot token yet. Use the 🤖 Expense Bot menu > 1.');
   var res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/' + method, {
     method: 'post',
     contentType: 'application/json',
@@ -1101,12 +1272,18 @@ function setProp_(key, value) {
   PropertiesService.getScriptProperties().setProperty(key, String(value));
 }
 
+var LANG_CACHE_ = null;
 function t_(key) {
-  var lang = prop_('LANG', 'id') === 'en' ? 'en' : 'id';
+  if (!LANG_CACHE_) {
+    // onOpen runs before you authorize the script, when properties may be off limits.
+    try { LANG_CACHE_ = prop_('LANG', 'id') === 'en' ? 'en' : 'id'; } catch (e) { return STRINGS.id[key]; }
+  }
+  var lang = LANG_CACHE_;
   return STRINGS[lang][key];
 }
 
-function tz_() { return Session.getScriptTimeZone() || 'Asia/Jakarta'; }
+var TZ_CACHE_ = null;
+function tz_() { return TZ_CACHE_ || (TZ_CACHE_ = prop_('TIMEZONE', DEFAULT_TIMEZONE)); }
 function fmt_(date, pattern) { return Utilities.formatDate(date, tz_(), pattern); }
 
 function withLock_(fn) {

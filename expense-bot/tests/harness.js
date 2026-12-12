@@ -115,7 +115,9 @@ class Range {
 }
 
 class Spreadsheet {
-  constructor() { this.sheets = [new Sheet(this, 'Sheet1')]; }
+  constructor() { this.sheets = [new Sheet(this, 'Sheet1')]; this.tz = 'America/Los_Angeles'; this.locale = 'en_US'; }
+  setSpreadsheetTimeZone(tz) { this.tz = tz; }
+  setSpreadsheetLocale(l) { this.locale = l; }
   getSheetByName(n) { return this.sheets.find((s) => s.name === n) || null; }
   getSheets() { return this.sheets.slice(); }
   insertSheet(name, idx) { const s = new Sheet(this, name); if (idx === undefined) this.sheets.push(s); else this.sheets.splice(idx, 0, s); return s; }
@@ -130,12 +132,28 @@ function load(opts = {}) {
   let nextMsgId = 100;
   const cache = {};
   const triggers = [];
+  const ui = { answers: (opts.uiAnswers || []).slice(), alerts: [], prompts: [], menus: [] };
+  const OK = 'OK';
   const ctx = {
     console: opts.quiet === false ? console : { log() {}, warn: (...a) => calls.push({ method: 'console.warn', payload: a }), error: (...a) => { calls.push({ method: 'console.error', payload: a }); } },
     Session: { getScriptTimeZone: () => TZ },
     Utilities: { formatDate, getUuid: () => '1234abcd-0000-0000-0000-00000000beef' },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = v; } }) },
-    SpreadsheetApp: { getActiveSpreadsheet: () => ss, openById: () => ss },
+    SpreadsheetApp: {
+      getActiveSpreadsheet: () => ss,
+      openById: () => ss,
+      getUi: () => ({
+        ButtonSet: { OK_CANCEL: 'OK_CANCEL' },
+        Button: { OK, CANCEL: 'CANCEL' },
+        prompt: (title, text) => {
+          ui.prompts.push({ title, text });
+          const a = ui.answers.shift();
+          return { getSelectedButton: () => (a === null ? 'CANCEL' : OK), getResponseText: () => a || '' };
+        },
+        alert: (text) => { ui.alerts.push(text); },
+        createMenu: (name) => { const m = { name, items: [], addItem: (l, fn) => { m.items.push([l, fn]); return m; }, addSeparator: () => m, addToUi: () => { ui.menus.push(m); } }; return m; },
+      }),
+    },
     CacheService: { getScriptCache: () => ({ get: (k) => cache[k] || null, put: (k, v) => { cache[k] = v; } }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     HtmlService: { createHtmlOutput: (s) => ({ body: s }) },
@@ -147,11 +165,16 @@ function load(opts = {}) {
         let result = true;
         if (method === 'sendMessage') result = { message_id: nextMsgId++ };
         if (method === 'getWebhookInfo') result = { url: 'x', pending_update_count: 0 };
+        if (method === 'getMe') {
+          if (!url.includes('/bot123456789:' + 'A'.repeat(35) + '/')) return { getContentText: () => JSON.stringify({ ok: false, description: 'Unauthorized' }) };
+          result = { username: 'my_stash_bot' };
+        }
         return { getContentText: () => JSON.stringify({ ok: true, result }) };
       },
     },
     ScriptApp: {
       getProjectTriggers: () => triggers,
+      getService: () => ({ getUrl: () => opts.serviceUrl || null }),
       deleteTrigger: () => {},
       newTrigger: (fn) => { const b = { timeBased: () => b, atHour: () => b, nearMinute: () => b, everyDays: () => b, everyMinutes: () => b, inTimezone: () => b, create: () => { triggers.push({ getHandlerFunction: () => fn }); } }; return b; },
     },
@@ -159,7 +182,7 @@ function load(opts = {}) {
   };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'Code.gs'), 'utf8'), ctx, { filename: 'Code.gs' });
-  return { ctx, ss, props, calls, triggers, cache };
+  return { ctx, ss, props, calls, triggers, cache, ui };
 }
 
 module.exports = { load, formatDate, TZ };
