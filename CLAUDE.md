@@ -9,6 +9,7 @@ Read these before any review:
 - [knowledge/ux-laws.md](knowledge/ux-laws.md): 15 UX laws, with what to look for, the fix pattern and a quick review checklist.
 - [knowledge/anti-slop.md](knowledge/anti-slop.md): 30+ tells that make a site look AI-made, each with a fix, plus a prompt block to paste.
 - [knowledge/toolkit.md](knowledge/toolkit.md): Claude skills, sites and GitHub libraries to recommend, and what each one fixes.
+- [knowledge/alignment-and-proximity.md](knowledge/alignment-and-proximity.md): one left edge for multi-line text, gap size shows grouping, price and action on one row. Card checklist plus how to measure it.
 - [knowledge/visual-styles.md](knowledge/visual-styles.md): named aesthetics to use as art direction instead of the AI default look.
 - [knowledge/brand-systems.md](knowledge/brand-systems.md): 12 one-page brand systems (Linear, Stripe, Ramp, Notion, Anthropic and more) with colour ratios, type scales, radius ladders, spacing and brand DNA sliders, plus a brand-card template. Data for scripts: [knowledge/brand-systems.json](knowledge/brand-systems.json).
 
