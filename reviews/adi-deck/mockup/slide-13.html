@@ -40,7 +40,7 @@
   .cards { position: absolute; left: 120px; right: 120px; top: 394px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
   .card { background: var(--card); border-top: 6px solid var(--blue); height: 614px; display: flex; flex-direction: column; }
   .card.orange { border-top-color: var(--orange); }
-  .photo { height: 404px; overflow: hidden; position: relative; }
+  .photo { height: 432px; overflow: hidden; position: relative; }
   .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; display: block; }
   .placeholder {
     height: 100%; margin: 0; border: 2px dashed rgba(143, 166, 240, .55);
@@ -50,9 +50,7 @@
   }
   .placeholder small { font-size: 17px; font-weight: 500; color: var(--muted); }
   .text { padding: 24px 36px 0; }
-  .status { font-weight: 800; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue-soft); }
-  .orange .status { color: var(--orange); }
-  h2 { font-family: "Inter Display", "Inter", sans-serif; font-weight: 900; font-size: 36px; margin-top: 10px; letter-spacing: -.005em; }
+  h2 { font-family: "Inter Display", "Inter", sans-serif; font-weight: 900; font-size: 36px; margin-top: 0; letter-spacing: -.005em; }
   h2 span { font-weight: 600; color: var(--muted); font-size: 24px; margin-left: 10px; letter-spacing: 0; }
   p { margin-top: 10px; font-size: 20px; line-height: 1.42; color: var(--body); }
   p b { color: var(--white); font-weight: 700; }
@@ -72,9 +70,8 @@
     <section class="card">
       <div class="photo"><img src="assets/buidl-signing.jpg" alt="ADI Foundation and BlackRock signing"></div>
       <div class="text">
-        <div class="status">Live on ADI Chain &middot; 15 Dec 2026</div>
         <h2>BlackRock BUIDL<span>tokenized by Securitize</span></h2>
-        <p>BlackRock's USD Institutional Digital Liquidity Fund, holding <b>cash, US Treasury bills and repos</b>. Anchor project of the BlackRock and ADI Foundation MoU signed in December 2025.</p>
+        <p><b>The world's largest asset manager chose ADI Chain</b> for BUIDL, its flagship tokenized fund backed by cash, US Treasury bills and repos. Institutional-grade Treasuries, now onchain in Abu Dhabi.</p>
       </div>
     </section>
 
@@ -83,9 +80,8 @@
         <div class="placeholder">Anchorage Digital &times; ADI Foundation signing photo<small>Same crop and height as the BlackRock photo</small></div>
       </div>
       <div class="text">
-        <div class="status">Announced 9 Dec 2026 &middot; Launch early 2027</div>
         <h2>Anchorage Digital<span>adiUSD</span></h2>
-        <p>A US dollar stablecoin <b>issued by Anchorage Digital Bank under OCC supervision</b> and designed to meet the GENIUS Act. ADI Foundation leads distribution and liquidity.</p>
+        <p><b>A dollar stablecoin issued by a US federally chartered bank</b>, built on ADI Chain. Anchorage Digital Bank holds the reserves under OCC supervision. ADI takes adiUSD to market across its bank, fintech and telco network.</p>
       </div>
     </section>
   </div>

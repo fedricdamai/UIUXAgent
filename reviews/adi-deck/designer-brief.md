@@ -42,9 +42,8 @@ Duplicate a **dark** master (slide 7 or 11) so the background, logo and page cou
 │                                                          │
 │ ┌──── blue top bar ─────────┐  ┌──── orange top bar ───┐ │
 │ │  BlackRock signing photo  │  │ Anchorage signing photo│ │
-│ │  820 x 404                │  │ 820 x 404              │ │
+│ │  820 x 432                │  │ 820 x 432              │ │
 │ ├───────────────────────────┤  ├────────────────────────┤ │
-│ │ LIVE ON ADI CHAIN · ...   │  │ ANNOUNCED ... · LAUNCH │ │
 │ │ BlackRock BUIDL           │  │ Anchorage Digital      │ │
 │ │ 3 lines of body           │  │ 3 lines of body        │ │
 │ └───────────────────────────┘  └────────────────────────┘ │
@@ -58,11 +57,10 @@ Duplicate a **dark** master (slide 7 or 11) so the background, logo and page cou
 | Headline | Same heavy caps white as slides 7 and 9, ~58px, 2 lines max |
 | Orange rule | 88 x 6px under the headline, as on slides 7, 9 and 14 |
 | Cards | 2 columns, 820px each, 40px gutter, top ~394px. Navy card fill as on slides 5 and 9 (`#17244F`) |
-| Card top bar | 6px. Blue `#1B49BE` for BUIDL (live), orange for Anchorage (announced). Same live = blue / signed = orange logic as slide 4 |
-| Photos | Both exactly 820 x 404, no rounded corners, no border, no drop shadow |
-| Status line | ~16px bold caps, 0.06em tracking. Light blue on BUIDL, orange on Anchorage |
+| Card top bar | 6px. Blue `#1B49BE` on BUIDL, orange on Anchorage, matching the blue/orange pairing used across the deck |
+| Photos | Both exactly 820 x 432, no rounded corners, no border, no drop shadow |
 | Partner name | ~36px heavy. Product name after it in ~24px muted weight |
-| Body | ~20px regular, light grey on navy, key phrase in white bold. 3 lines max |
+| Body | ~20px regular, light grey on navy, opening phrase in white bold. 3 lines max |
 | Footnote | ~15px muted, bottom-aligned like the disclaimer on slide 7 |
 
 Keep both cards identical in height, crop and text length so the slide reads as a pair.
@@ -76,18 +74,16 @@ Keep both cards identical in height, crop and text length so the slide reads as 
 **Headline:** TOKENIZED TREASURIES AND A BANK-ISSUED DOLLAR. BOTH ON ADI CHAIN.
 
 **Card 1**
-- Status: LIVE ON ADI CHAIN · 15 DEC 2026
 - Name: **BlackRock BUIDL** tokenized by Securitize
-- Body: BlackRock's USD Institutional Digital Liquidity Fund, holding **cash, US Treasury bills and repos**. Anchor project of the BlackRock and ADI Foundation MoU signed in December 2025.
+- Body: **The world's largest asset manager chose ADI Chain** for BUIDL, its flagship tokenized fund backed by cash, US Treasury bills and repos. Institutional-grade Treasuries, now onchain in Abu Dhabi.
 
 **Card 2**
-- Status: ANNOUNCED 9 DEC 2026 · LAUNCH EARLY 2027
 - Name: **Anchorage Digital** adiUSD
-- Body: A US dollar stablecoin **issued by Anchorage Digital Bank under OCC supervision** and designed to meet the GENIUS Act. ADI Foundation leads distribution and liquidity.
+- Body: **A dollar stablecoin issued by a US federally chartered bank**, built on ADI Chain. Anchorage Digital Bank holds the reserves under OCC supervision. ADI takes adiUSD to market across its bank, fintech and telco network.
 
 **Footnote:** ADI provides the infrastructure. BlackRock, Securitize and Anchorage Digital Bank issue and manage the regulated products. BUIDL is available only to qualified investors in permitted jurisdictions through Securitize Markets, LLC.
 
-Do not call adiUSD "live". It launches in early 2027. The footnote repeats the "ADI provides the infrastructure" line from slides 3 and 11, so compliance reads the same across the deck.
+Both cards open with a bold lead line, so they read as a pair. No status lines (live / announced) on this slide. adiUSD launches in early 2027, so never add "live" to it. The footnote repeats the "ADI provides the infrastructure" line from slides 3 and 11, so compliance reads the same across the deck.
 
 ---
 
@@ -101,7 +97,7 @@ Do not call adiUSD "live". It launches in early 2027. The footnote repeats the "
 **Anchorage Digital / adiUSD signing.** No public press photo found. A social post mentions a signing ceremony with the ADI Foundation team, so ADI comms should have it. Ask for the original file.
 
 **Crop rules, both photos:**
-1. 820 x 404 slot, about 2:1. Crop from the top, never the bottom: keep the pens, papers and table edge, since that is what makes it a signing.
+1. 820 x 432 slot, about 1.9:1. Crop from the top, never the bottom: keep the pens, papers and table edge, since that is what makes it a signing.
 2. Line up the seated signers' eyes at the same height in both photos.
 3. Keep both logos on the backdrop visible if you can.
 4. Match the grade: same exposure and white balance. The BlackRock photo is warm white, so warm the other one to match or cool both slightly to sit on navy.
