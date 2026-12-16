@@ -32,6 +32,8 @@ Notes from checking the sources: the skill counts and anti-pattern counts for Em
 
 The video's caption said "godly.design" in one version and something else in the other. The real site is godly.website.
 
+More sites (references, icons, backgrounds, motion tools) are in [design-bookmarks.md](design-bookmarks.md).
+
 ## GitHub libraries (free, open source)
 
 | Name | Repo | What it is | Use it for |

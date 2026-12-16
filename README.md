@@ -7,6 +7,7 @@ UI, UX and website copy reviews.
 - [15 UX laws](knowledge/ux-laws.md): one-line rules, what to look for, fix patterns and a review checklist.
 - [Anti-slop checklist](knowledge/anti-slop.md): why a site looks vibecoded, and the fix for each tell.
 - [Toolkit](knowledge/toolkit.md): Claude skills, sites and GitHub libraries for better UI.
+- [Design bookmarks](knowledge/design-bookmarks.md): 19 design sites, safety-checked, sorted by job.
 - [Visual styles](knowledge/visual-styles.md): named aesthetics for art direction.
 - [Brand systems](knowledge/brand-systems.md): 12 reference brand cards and the rules they share.
 
