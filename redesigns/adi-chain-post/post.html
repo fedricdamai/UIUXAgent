@@ -4,68 +4,77 @@
 <meta charset="utf-8">
 <title>ADI Chain post, redesign</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<!-- Stand-in only: Archivo at matching widths, used until Staff is installed or dropped in assets/fonts/. -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=block" rel="stylesheet">
 <style>
+  /* Brand type: Staff (R-Typography). XXX Condensed for the headline,
+     XX Condensed for labels, X Condensed for short lines.
+     Loads from the system, or from assets/fonts/ if the files are there. */
+  @font-face { font-family: "Staff XXX"; font-weight: 700;
+    src: local("Staff XXX Condensed Bold"), local("StaffXXXCondensed-Bold"),
+         url("assets/fonts/Staff-XXXCondensed-Bold.woff2") format("woff2"),
+         url("assets/fonts/Staff-XXXCondensed-Bold.otf") format("opentype"); }
+  @font-face { font-family: "Staff XX"; font-weight: 700;
+    src: local("Staff XX Condensed Bold"), local("StaffXXCondensed-Bold"),
+         url("assets/fonts/Staff-XXCondensed-Bold.woff2") format("woff2"),
+         url("assets/fonts/Staff-XXCondensed-Bold.otf") format("opentype"); }
+  @font-face { font-family: "Staff X"; font-weight: 500;
+    src: local("Staff X Condensed Medium"), local("StaffXCondensed-Medium"),
+         url("assets/fonts/Staff-XCondensed-Medium.woff2") format("woff2"),
+         url("assets/fonts/Staff-XCondensed-Medium.otf") format("opentype"); }
+  @font-face { font-family: "Staff X"; font-weight: 700;
+    src: local("Staff X Condensed Bold"), local("StaffXCondensed-Bold"),
+         url("assets/fonts/Staff-XCondensed-Bold.woff2") format("woff2"),
+         url("assets/fonts/Staff-XCondensed-Bold.otf") format("opentype"); }
+
   :root {
     --ink: #060a16;
     --text: #f4f6fb;
     --muted: #a9b3cc;
     --orange: #ff6a13;
-    --eth: #1f55ff;
+    --green: #7fe0a3;
   }
+  .xxx { font-family: "Staff XXX", "Archivo", sans-serif; font-stretch: 62%; font-weight: 700; text-transform: uppercase; }
+  .xx  { font-family: "Staff XX",  "Archivo", sans-serif; font-stretch: 72%; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+  .x   { font-family: "Staff X",   "Archivo", sans-serif; font-stretch: 84%; }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1920px; height: 1080px; background: var(--ink); overflow: hidden; }
-  body { font-family: "Archivo", sans-serif; color: var(--text); position: relative; }
+  body { color: var(--text); position: relative; }
 
-  /* Faint isometric grid on the right half: a drafting table, not a glow. */
-  .grid {
-    position: absolute; inset: 0 0 0 820px;
+  /* Same banded blue as the original post: rings from the top-left corner into near-black. */
+  body {
     background:
-      repeating-linear-gradient(26.565deg, rgba(255,255,255,.035) 0 1px, transparent 1px 56px),
-      repeating-linear-gradient(-26.565deg, rgba(255,255,255,.035) 0 1px, transparent 1px 56px);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
-            mask-image: linear-gradient(90deg, transparent, #000 30%);
+      radial-gradient(circle at -140px 40px,
+        #051a65 0 400px, #05184f 402px 640px, #05154b 642px 820px,
+        #06113b 822px 1010px, #040d2a 1012px 1150px, transparent 1152px),
+      #060b17;
   }
+  body::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 45%, rgba(6,11,23,.55) 100%); }
 
-  .copy { position: absolute; left: 128px; top: 112px; width: 820px; height: 856px; display: flex; flex-direction: column; }
+  .copy { z-index: 1; position: absolute; left: 128px; top: 112px; width: 820px; height: 856px; display: flex; flex-direction: column; }
   .logo { width: 184px; height: auto; display: block; }
 
-  h1 {
-    margin-top: 120px;
-    font-size: 104px; line-height: .98; font-weight: 820;
-    font-stretch: 84%;
-    letter-spacing: -0.025em;
-  }
-  h1 em { font-style: normal; color: var(--orange); }
+  h1 { white-space: nowrap; margin-top: 150px; font-size: 112px; line-height: .9; letter-spacing: -0.005em; }
+  h1 em { font-style: normal; color: var(--orange); display: block; }
 
-  .sub { margin-top: 40px; font-size: 34px; line-height: 1.35; color: var(--muted); font-weight: 450; max-width: 720px; }
-  .sub b { color: var(--text); font-weight: 650; }
+  .sub { margin-top: 44px; font-size: 40px; line-height: 1.2; color: var(--muted); font-weight: 500; }
 
-  .cta { margin-top: auto; display: flex; align-items: center; gap: 20px; }
-  .cta .url {
-    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px;
-    padding: 18px 28px; border-radius: 12px; background: var(--orange); color: #140700;
-  }
-  .cta .label { font-size: 24px; color: var(--muted); }
+  .cta { margin-top: auto; }
+  .cta .url { display: inline-block; font-weight: 700; font-size: 32px; padding: 18px 30px; border-radius: 12px; background: var(--orange); color: #140700; }
 
-  svg.stack { position: absolute; left: 900px; top: 0; width: 1020px; height: 1080px; overflow: visible; }
-  .face-text { font-family: "Archivo", sans-serif; font-weight: 800; font-variation-settings: "wdth" 100; letter-spacing: .06em; }
-  .call-title { font-family: "Archivo", sans-serif; font-weight: 750; font-size: 30px; fill: var(--text); }
-  .call-body  { font-family: "Archivo", sans-serif; font-weight: 450; font-size: 22px; fill: var(--muted); }
-  .call-tag   { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 17px; letter-spacing: .04em; }
+  svg.stack { z-index: 1; position: absolute; left: 900px; top: 0; width: 1020px; height: 1080px; overflow: visible; }
+  .face-text { letter-spacing: .06em; }
 </style>
 </head>
 <body>
-  <div class="grid"></div>
-
+  
   <div class="copy">
     <img class="logo" src="assets/adi-logo.png" alt="ADI">
-    <h1>Build on ZKsync?<br>You already know<br><em>most of ADI Chain.</em></h1>
-    <p class="sub">Same stack, same tools. The one new piece is the <b>Enterprise Layer</b>, where institutions run compliance-sensitive work.</p>
-    <div class="cta">
-      <span class="url">docs.adi.foundation</span>
-      <span class="label">Architecture and dev resources</span>
-    </div>
+    <h1 class="xxx">Build on ZKsync?<br>You already know<em>most of ADI Chain.</em></h1>
+    <p class="sub x">Same ZKsync stack. One new layer.</p>
+    <div class="cta x"><span class="url">docs.adi.foundation</span></div>
   </div>
 
   <!--
@@ -92,7 +101,7 @@
       <g transform="translate(380,840) matrix(1,0.5,-1,0.5,0,0)">
         <g transform="rotate(-90)">
           <g transform="translate(-122,118) rotate(45) scale(.6)"><use href="#eth"/></g>
-          <text class="face-text" x="-86" y="140" font-size="32" fill="#fff">ETHEREUM</text>
+          <text class="face-text xx" x="-86" y="140" font-size="32" fill="#fff">ETHEREUM</text>
         </g>
       </g>
     </g>
@@ -105,7 +114,7 @@
       <!-- ghost footprint where the Enterprise Layer lands -->
       <polygon points="170,640 380,535 590,640 380,745" fill="none" stroke="#ff6a13" stroke-width="2.5" stroke-dasharray="10 9" opacity=".85"/>
       <g transform="translate(380,640) matrix(1,0.5,-1,0.5,0,0)">
-        <text class="face-text" x="24" y="140" font-size="26" fill="#dfe5f3" text-anchor="middle" transform="rotate(-90)">ZKSYNC STACK</text>
+        <text class="face-text xx" x="24" y="140" font-size="26" fill="#dfe5f3" text-anchor="middle" transform="rotate(-90)">ZKSYNC STACK</text>
       </g>
     </g>
 
@@ -123,34 +132,17 @@
       <polygon points="170,360 380,255 590,360 380,465" fill="#ff6a13"/>
       <g transform="translate(380,360) matrix(1,0.5,-1,0.5,0,0)">
         <g transform="rotate(-90)">
-          <text class="face-text" x="0" y="-4" font-size="28" fill="#1a0a00" text-anchor="middle">ENTERPRISE</text>
-          <text class="face-text" x="0" y="32" font-size="28" fill="#1a0a00" text-anchor="middle">LAYER</text>
+          <text class="face-text xx" x="0" y="-4" font-size="28" fill="#1a0a00" text-anchor="middle">ENTERPRISE</text>
+          <text class="face-text xx" x="0" y="32" font-size="28" fill="#1a0a00" text-anchor="middle">LAYER</text>
         </g>
       </g>
     </g>
 
-    <!-- ========== Callouts ========== -->
-    <!-- Enterprise -->
-    <line x1="604" y1="360" x2="700" y2="360" stroke="#ff6a13" stroke-width="2"/>
+    <!-- ========== Callouts: two tags, no paragraphs ========== -->
+    <line x1="604" y1="360" x2="690" y2="360" stroke="#ff6a13" stroke-width="2"/>
     <circle cx="604" cy="360" r="5" fill="#ff6a13"/>
-    <text class="call-tag" x="720" y="322" fill="#ff6a13">NEW</text>
-    <text class="call-title" x="720" y="364">Enterprise Layer</text>
-    <text class="call-body" x="720" y="398">Dedicated space for</text>
-    <text class="call-body" x="720" y="428">compliance-sensitive work</text>
+    <text class="xx" x="708" y="372" font-size="36" fill="#ff6a13">New</text>
 
-    <!-- ZKsync -->
-    <line x1="694" y1="640" x2="736" y2="640" stroke="#a9b3cc" stroke-width="2"/>
-    <circle cx="694" cy="640" r="5" fill="#a9b3cc"/>
-    <text class="call-tag" x="752" y="602" fill="#7fe0a3">✓ YOU KNOW THIS</text>
-    <text class="call-title" x="752" y="644">ADI Chain</text>
-    <text class="call-body" x="752" y="678">L2 on the ZKsync stack</text>
-
-    <!-- Ethereum -->
-    <line x1="694" y1="840" x2="736" y2="840" stroke="#a9b3cc" stroke-width="2"/>
-    <circle cx="694" cy="840" r="5" fill="#a9b3cc"/>
-    <text class="call-tag" x="752" y="802" fill="#7fe0a3">✓ YOU KNOW THIS</text>
-    <text class="call-title" x="752" y="844">Ethereum</text>
-    <text class="call-body" x="752" y="878">L1, where it settles</text>
   </g></svg>
 </body>
 </html>
