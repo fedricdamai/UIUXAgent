@@ -43,7 +43,12 @@ Staff is a paid font and isn't in this repo. `post.html` loads it from the insta
 - `Staff-XCondensed-Medium.woff2`
 - `Staff-XCondensed-Bold.woff2`
 
-Without them it falls back to Archivo at matching widths (62%, 72%, 84%). **The current PNGs use that stand-in.** Add the files and rerun `node tools/render.js 2 shots/after@2x.png`. Don't commit the font files to a public repo, because the licence won't allow it.
+The current PNGs use the **Staff trial files** ("Staff ... Test", from the foundry's test pack). Two things to know before posting:
+
+- **The trial files cover only A to Z, a to z, 0 to 9, comma and full stop.** The "?" in the headline isn't in them, so it falls back to Archivo. The licensed files have it. Drop them into `assets/fonts/` with the names above and rerun `node tools/render.js 2 shots/after@2x.png`.
+- **Trial fonts are for testing, not for published work.** Render with the licensed files before this goes live.
+
+Without any Staff files the page falls back to Archivo at matching widths (62%, 72%, 84%). `assets/fonts/` is gitignored, so font files are never committed.
 
 ## If you want to push it further
 
