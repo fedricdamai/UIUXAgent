@@ -31,7 +31,7 @@
     --ink: #060a16;
     --text: #f4f6fb;
     --muted: #a9b3cc;
-    --orange: #ff6a13;
+    --orange: #f25a0a;
     --green: #7fe0a3;
   }
   .xxx { font-family: "Staff XXX", "Archivo", sans-serif; font-stretch: 62%; font-weight: 700; text-transform: uppercase; }
@@ -62,7 +62,7 @@
   .sub { margin-top: 36px; font-size: 50px; line-height: 1.2; color: var(--muted); font-weight: 500; }
 
   .cta { margin-top: auto; }
-  .cta .url { display: inline-block; font-weight: 700; font-size: 44px; padding: 16px 32px 18px; border-radius: 12px; background: var(--orange); color: #140700; }
+  .cta .url { display: inline-block; font-weight: 700; font-size: 44px; padding: 16px 32px 18px; border-radius: 12px; background: var(--orange); color: #fff; }
 
   svg.stack { z-index: 1; position: absolute; left: 900px; top: 0; width: 1020px; height: 1080px; overflow: visible; }
   .face-text { letter-spacing: .06em; }
@@ -73,7 +73,7 @@
   <div class="copy">
     <img class="logo" src="assets/adi-logo.png" alt="ADI">
     <h1 class="xxx">Build for<em>institutional use.</em></h1>
-    <p class="sub x">Same ZKsync stack. One new layer.</p>
+    <p class="sub x">Your ZKsync stack, plus a layer for compliance.</p>
     <div class="cta x"><span class="url">docs.adi.foundation</span></div>
   </div>
 
@@ -83,66 +83,46 @@
     Coordinates are local to the SVG, which starts at x=900.
   -->
   <svg class="stack" viewBox="0 0 1020 1080" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-30,0)">
-    <defs>
-      <!-- Ethereum diamond, centred on 0,0 -->
-      <g id="eth">
-        <polygon points="0,-46 28,0 0,16 -28,0" fill="#fff"/>
-        <polygon points="0,-46 28,0 0,16" fill="#c9d6ff"/>
-        <polygon points="0,22 28,6 0,46 -28,6" fill="#fff"/>
-        <polygon points="0,22 28,6 0,46" fill="#c9d6ff"/>
-      </g>
-    </defs>
-
-    <!-- ========== Ethereum (bottom) cx=380 cy=840 a=300 t=40 ========== -->
+    <!-- Three slabs, one system: same size (a=280), same thickness (40), same edge
+         highlight, same label size and position. Colour is the only difference. -->
     <g>
-      <polygon points="80,840 380,990 380,1030 80,880" fill="#1238c9"/>
-      <polygon points="380,990 680,840 680,880 380,1030" fill="#0b2591"/>
-      <polygon points="80,840 380,690 680,840 380,990" fill="#2459ff"/>
-      <g transform="translate(380,840) matrix(1,0.5,-1,0.5,0,0)">
-        <g transform="rotate(-90)">
-          <g transform="translate(-122,118) rotate(45) scale(.6)"><use href="#eth"/></g>
-          <text class="face-text xx" x="-86" y="142" font-size="42" fill="#fff">ETHEREUM</text>
-        </g>
+      <polygon points="100,846 380,986 380,1026 100,886" fill="#1a3fd0"/>
+      <polygon points="380,986 660,846 660,886 380,1026" fill="#132fa3"/>
+      <polygon points="100,846 380,706 660,846 380,986" fill="#2350f5"/>
+      <polyline points="100,846 380,706 660,846" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
+      <polyline points="100,846 380,986 660,846" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+      <g transform="translate(380,846) matrix(1,0.5,-1,0.5,0,0) rotate(-90)">
+        <text class="face-text xx" x="0" y="124" font-size="34" fill="#fff" text-anchor="middle">Ethereum</text>
       </g>
     </g>
-
-    <!-- ========== ZKsync stack / ADI Chain (middle) cy=640 ========== -->
     <g>
-      <polygon points="80,640 380,790 380,834 80,684" fill="#1a2132" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
-      <polygon points="380,790 680,640 680,684 380,834" fill="#121827" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
-      <polygon points="80,640 380,490 680,640 380,790" fill="#262f45" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
-      <!-- ghost footprint where the Enterprise Layer lands -->
-      <polygon points="170,640 380,535 590,640 380,745" fill="none" stroke="#ff6a13" stroke-width="2.5" stroke-dasharray="10 9" opacity=".85"/>
-      <g transform="translate(380,640) matrix(1,0.5,-1,0.5,0,0)">
-        <text class="face-text xx" x="24" y="140" font-size="34" fill="#dfe5f3" text-anchor="middle" transform="rotate(-90)">ZKSYNC STACK</text>
+      <polygon points="100,654 380,794 380,834 100,694" fill="#172042"/>
+      <polygon points="380,794 660,654 660,694 380,834" fill="#10172f"/>
+      <polygon points="100,654 380,514 660,654 380,794" fill="#1f2a52"/>
+      <polyline points="100,654 380,514 660,654" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
+      <polyline points="100,654 380,794 660,654" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+      <g transform="translate(380,654) matrix(1,0.5,-1,0.5,0,0) rotate(-90)">
+        <text class="face-text xx" x="0" y="124" font-size="34" fill="#fff" text-anchor="middle">ZKsync stack</text>
       </g>
     </g>
-
-    <!-- drop guides from the floating layer to its footprint -->
-    <g stroke="#ff6a13" stroke-width="2" stroke-dasharray="4 8" opacity=".7">
-      <line x1="170" y1="404" x2="170" y2="640"/>
-      <line x1="590" y1="404" x2="590" y2="640"/>
-      <line x1="380" y1="509" x2="380" y2="745"/>
+    <!-- drop guides: the Enterprise Layer lands on the stack below -->
+    <g stroke="#f25a0a" stroke-width="2" stroke-dasharray="4 8" opacity=".8">
+      <line x1="100" y1="356" x2="100" y2="654"/>
+      <line x1="660" y1="356" x2="660" y2="654"/>
     </g>
-
-    <!-- ========== Enterprise Layer (floating top) cx=380 cy=360 a=210 t=44 ========== -->
     <g>
-      <polygon points="170,360 380,465 380,509 170,404" fill="#d4510a"/>
-      <polygon points="380,465 590,360 590,404 380,509" fill="#a83f05"/>
-      <polygon points="170,360 380,255 590,360 380,465" fill="#ff6a13"/>
-      <g transform="translate(380,360) matrix(1,0.5,-1,0.5,0,0)">
-        <g transform="rotate(-90)">
-          <text class="face-text xx" x="0" y="-4" font-size="38" fill="#1a0a00" text-anchor="middle">ENTERPRISE</text>
-          <text class="face-text xx" x="0" y="36" font-size="38" fill="#1a0a00" text-anchor="middle">LAYER</text>
-        </g>
+      <polygon points="100,316 380,456 380,496 100,356" fill="#d44d08"/>
+      <polygon points="380,456 660,316 660,356 380,496" fill="#a83d05"/>
+      <polygon points="100,316 380,176 660,316 380,456" fill="#f25a0a"/>
+      <polyline points="100,316 380,176 660,316" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
+      <polyline points="100,316 380,456 660,316" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+      <g transform="translate(380,316) matrix(1,0.5,-1,0.5,0,0) rotate(-90)">
+        <text class="face-text xx" x="0" y="124" font-size="34" fill="#fff" text-anchor="middle">Enterprise Layer</text>
       </g>
     </g>
-
-    <!-- ========== Callouts: two tags, no paragraphs ========== -->
-    <line x1="604" y1="360" x2="690" y2="360" stroke="#ff6a13" stroke-width="2"/>
-    <circle cx="604" cy="360" r="5" fill="#ff6a13"/>
-    <text class="xx" x="708" y="377" font-size="48" fill="#ff6a13">New</text>
-
+    <line x1="674" y1="316" x2="740" y2="316" stroke="#f25a0a" stroke-width="2"/>
+    <circle cx="674" cy="316" r="5" fill="#f25a0a"/>
+    <text class="xx" x="756" y="333" font-size="48" fill="#f25a0a">New</text>
   </g></svg>
 </body>
 </html>
