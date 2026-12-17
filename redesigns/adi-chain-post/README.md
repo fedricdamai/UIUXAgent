@@ -21,13 +21,13 @@
 | | Before | After |
 | --- | --- | --- |
 | Headline | BUILD FOR INSTITUTIONAL USE. | Kept, same white and orange split, now in Staff XXX Condensed |
-| Subtitle | 3 buzzword chips | "The rules institutions follow, built in." Plain words, no jargon, 56px in near-white. |
-| Main visual | 5 flat cards in a column, mixed styles | 3 slabs built as one system: same size, same 40px thickness, same edge highlight, same white label in the same spot. Only the colour changes: blue Ethereum, navy ZKsync stack (matches the background), orange Enterprise Layer floating above with dashed drop lines. Callout on the top layer: "Dedicated environment for regulated activity". Premium pass: each face has a soft light-to-shade gradient, a bright 1px front edge and a faint back edge. No blurred cast shadows or glows. |
+| Subtitle | 3 buzzword chips | "Compliance controls for regulated institutions." Institutional wording, no jargon. |
+| Main visual | 5 flat cards in a column, mixed styles | 3 slabs built as one system: same size, thickness, soft gradient faces, bright 1px front edge, white label in the same spot. Labels: Enterprise Layer, ADI Chain, Ethereum. Each layer has a role callout in institutional terms: Compliance (dedicated environment), Execution (ZKsync stack, Layer 2), Settlement (Ethereum, Layer 1). |
 | Code window | Empty placeholder | Cut |
 | Docs link | ~20px text, bottom corner | Orange pill button, white text and an arrow |
 | Background | Blue rings from the top-left | One smooth diagonal gradient, brand navy (#0c2080) top-left into near-black (#04060f) |
 | Orange | #ff6a13 | #f25a0a everywhere, so white text on it reaches 3.4:1 (large-text minimum is 3:1; the old orange gave 2.9:1) |
-| Words on the image | 25 | 23, with 5 on the slabs and 6 in the callout. Smallest text is now 40px (was about 20px). |
+| Words on the image | 25 | 28. More than v3, by choice: the role callouts carry the institutional framing. Smallest text is 32px (was about 20px). |
 
 ## Type: Staff (R-Typography)
 
