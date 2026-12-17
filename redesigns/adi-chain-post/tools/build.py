@@ -66,15 +66,15 @@ eth, zk, ent = LAYERS
 
 # Each layer's role, in the words a bank or fund would use.
 ROLES = [
-    (ent[2], "Compliance", "Dedicated environment", "#ff8a3d", "#f25a0a"),
-    (zk[2],  "Execution",  "ZKsync stack, Layer 2", "#ffffff", "#8f9bbd"),
-    (eth[2], "Settlement", "Ethereum, Layer 1",     "#ffffff", "#8f9bbd"),
+    (ent[2], "Compliance", ["Where institutions host", "regulated activity"], "#ff8a3d", "#f25a0a"),
+    (zk[2],  "Execution",  ["ZKsync stack, Layer 2"], "#ffffff", "#8f9bbd"),
+    (eth[2], "Settlement", ["Ethereum, Layer 1"],     "#ffffff", "#8f9bbd"),
 ]
 callouts = "".join(f'''
   <line x1="{CX + A + 16}" y1="{cy}" x2="{CX + A + 62}" y2="{cy}" stroke="{line}" stroke-width="1.25"/>
   <circle cx="{CX + A + 16}" cy="{cy}" r="3.5" fill="{line}"/>
   <text class="x" x="{CX + A + 80}" y="{cy - 6}" font-size="42" font-weight="700" fill="{title_fill}">{title}</text>
-  <text class="x" x="{CX + A + 80}" y="{cy + 34}" font-size="32" font-weight="500" fill="#c3cbe0">{sub}</text>''' for cy, title, sub, title_fill, line in ROLES)
+  ''' + "".join(f'<text class="x" x="{CX + A + 80}" y="{cy + 34 + 38 * i}" font-size="32" font-weight="500" fill="#c3cbe0">{line_text}</text>' for i, line_text in enumerate(sub)) for cy, title, sub, title_fill, line in ROLES)
 eth_cy, zk_cy, ent_cy = eth[2], zk[2], ent[2]
 
 svg = f'''<svg class="stack" viewBox="0 0 1020 1080" xmlns="http://www.w3.org/2000/svg">

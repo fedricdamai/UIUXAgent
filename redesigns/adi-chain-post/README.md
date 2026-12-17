@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | Headline | BUILD FOR INSTITUTIONAL USE. | Kept, same white and orange split, now in Staff XXX Condensed |
 | Subtitle | 3 buzzword chips | "Compliance controls for regulated institutions." Institutional wording, no jargon. |
-| Main visual | 5 flat cards in a column, mixed styles | 3 slabs built as one system: same size, thickness, soft gradient faces, bright 1px front edge, white label in the same spot. Labels: Enterprise Layer, ADI Chain, Ethereum. Each layer has a role callout in institutional terms: Compliance (dedicated environment), Execution (ZKsync stack, Layer 2), Settlement (Ethereum, Layer 1). |
+| Main visual | 5 flat cards in a column, mixed styles | 3 slabs built as one system: same size, thickness, soft gradient faces, bright 1px front edge, white label in the same spot. Labels: Enterprise Layer, ADI Chain, Ethereum. Each layer has a role callout in institutional terms: Compliance (where institutions host regulated activity), Execution (ZKsync stack, Layer 2), Settlement (Ethereum, Layer 1). |
 | Code window | Empty placeholder | Cut |
 | Docs link | ~20px text, bottom corner | Orange pill button, white text |
 | Background | Blue rings from the top-left | One smooth diagonal gradient, brand navy (#0c2080) top-left into near-black (#04060f) |
