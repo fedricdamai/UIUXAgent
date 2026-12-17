@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ADI Chain post, redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --ink: #060a16;
+    --text: #f4f6fb;
+    --muted: #a9b3cc;
+    --orange: #ff6a13;
+    --eth: #1f55ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; background: var(--ink); overflow: hidden; }
+  body { font-family: "Archivo", sans-serif; color: var(--text); position: relative; }
+
+  /* Faint isometric grid on the right half: a drafting table, not a glow. */
+  .grid {
+    position: absolute; inset: 0 0 0 820px;
+    background:
+      repeating-linear-gradient(26.565deg, rgba(255,255,255,.035) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(-26.565deg, rgba(255,255,255,.035) 0 1px, transparent 1px 56px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
+            mask-image: linear-gradient(90deg, transparent, #000 30%);
+  }
+
+  .copy { position: absolute; left: 128px; top: 112px; width: 820px; height: 856px; display: flex; flex-direction: column; }
+  .logo { width: 184px; height: auto; display: block; }
+
+  h1 {
+    margin-top: 120px;
+    font-size: 104px; line-height: .98; font-weight: 820;
+    font-stretch: 84%;
+    letter-spacing: -0.025em;
+  }
+  h1 em { font-style: normal; color: var(--orange); }
+
+  .sub { margin-top: 40px; font-size: 34px; line-height: 1.35; color: var(--muted); font-weight: 450; max-width: 720px; }
+  .sub b { color: var(--text); font-weight: 650; }
+
+  .cta { margin-top: auto; display: flex; align-items: center; gap: 20px; }
+  .cta .url {
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px;
+    padding: 18px 28px; border-radius: 12px; background: var(--orange); color: #140700;
+  }
+  .cta .label { font-size: 24px; color: var(--muted); }
+
+  svg.stack { position: absolute; left: 900px; top: 0; width: 1020px; height: 1080px; overflow: visible; }
+  .face-text { font-family: "Archivo", sans-serif; font-weight: 800; font-variation-settings: "wdth" 100; letter-spacing: .06em; }
+  .call-title { font-family: "Archivo", sans-serif; font-weight: 750; font-size: 30px; fill: var(--text); }
+  .call-body  { font-family: "Archivo", sans-serif; font-weight: 450; font-size: 22px; fill: var(--muted); }
+  .call-tag   { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 17px; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+
+  <div class="copy">
+    <img class="logo" src="assets/adi-logo.png" alt="ADI">
+    <h1>Build on ZKsync?<br>You already know<br><em>most of ADI Chain.</em></h1>
+    <p class="sub">Same stack, same tools. The one new piece is the <b>Enterprise Layer</b>, where institutions run compliance-sensitive work.</p>
+    <div class="cta">
+      <span class="url">docs.adi.foundation</span>
+      <span class="label">Architecture and dev resources</span>
+    </div>
+  </div>
+
+  <!--
+    Isometric slabs, 2:1. Each slab: centre (cx, cy), half-width a, thickness t.
+    Top face rhombus: (cx-a,cy) (cx,cy-a/2) (cx+a,cy) (cx,cy+a/2).
+    Coordinates are local to the SVG, which starts at x=900.
+  -->
+  <svg class="stack" viewBox="0 0 1020 1080" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-30,0)">
+    <defs>
+      <!-- Ethereum diamond, centred on 0,0 -->
+      <g id="eth">
+        <polygon points="0,-46 28,0 0,16 -28,0" fill="#fff"/>
+        <polygon points="0,-46 28,0 0,16" fill="#c9d6ff"/>
+        <polygon points="0,22 28,6 0,46 -28,6" fill="#fff"/>
+        <polygon points="0,22 28,6 0,46" fill="#c9d6ff"/>
+      </g>
+    </defs>
+
+    <!-- ========== Ethereum (bottom) cx=380 cy=840 a=300 t=40 ========== -->
+    <g>
+      <polygon points="80,840 380,990 380,1030 80,880" fill="#1238c9"/>
+      <polygon points="380,990 680,840 680,880 380,1030" fill="#0b2591"/>
+      <polygon points="80,840 380,690 680,840 380,990" fill="#2459ff"/>
+      <g transform="translate(380,840) matrix(1,0.5,-1,0.5,0,0)">
+        <g transform="rotate(-90)">
+          <g transform="translate(-122,118) rotate(45) scale(.6)"><use href="#eth"/></g>
+          <text class="face-text" x="-86" y="140" font-size="32" fill="#fff">ETHEREUM</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ========== ZKsync stack / ADI Chain (middle) cy=640 ========== -->
+    <g>
+      <polygon points="80,640 380,790 380,834 80,684" fill="#1a2132" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+      <polygon points="380,790 680,640 680,684 380,834" fill="#121827" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+      <polygon points="80,640 380,490 680,640 380,790" fill="#262f45" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
+      <!-- ghost footprint where the Enterprise Layer lands -->
+      <polygon points="170,640 380,535 590,640 380,745" fill="none" stroke="#ff6a13" stroke-width="2.5" stroke-dasharray="10 9" opacity=".85"/>
+      <g transform="translate(380,640) matrix(1,0.5,-1,0.5,0,0)">
+        <text class="face-text" x="24" y="140" font-size="26" fill="#dfe5f3" text-anchor="middle" transform="rotate(-90)">ZKSYNC STACK</text>
+      </g>
+    </g>
+
+    <!-- drop guides from the floating layer to its footprint -->
+    <g stroke="#ff6a13" stroke-width="2" stroke-dasharray="4 8" opacity=".7">
+      <line x1="170" y1="404" x2="170" y2="640"/>
+      <line x1="590" y1="404" x2="590" y2="640"/>
+      <line x1="380" y1="509" x2="380" y2="745"/>
+    </g>
+
+    <!-- ========== Enterprise Layer (floating top) cx=380 cy=360 a=210 t=44 ========== -->
+    <g>
+      <polygon points="170,360 380,465 380,509 170,404" fill="#d4510a"/>
+      <polygon points="380,465 590,360 590,404 380,509" fill="#a83f05"/>
+      <polygon points="170,360 380,255 590,360 380,465" fill="#ff6a13"/>
+      <g transform="translate(380,360) matrix(1,0.5,-1,0.5,0,0)">
+        <g transform="rotate(-90)">
+          <text class="face-text" x="0" y="-4" font-size="28" fill="#1a0a00" text-anchor="middle">ENTERPRISE</text>
+          <text class="face-text" x="0" y="32" font-size="28" fill="#1a0a00" text-anchor="middle">LAYER</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ========== Callouts ========== -->
+    <!-- Enterprise -->
+    <line x1="604" y1="360" x2="700" y2="360" stroke="#ff6a13" stroke-width="2"/>
+    <circle cx="604" cy="360" r="5" fill="#ff6a13"/>
+    <text class="call-tag" x="720" y="322" fill="#ff6a13">NEW</text>
+    <text class="call-title" x="720" y="364">Enterprise Layer</text>
+    <text class="call-body" x="720" y="398">Dedicated space for</text>
+    <text class="call-body" x="720" y="428">compliance-sensitive work</text>
+
+    <!-- ZKsync -->
+    <line x1="694" y1="640" x2="736" y2="640" stroke="#a9b3cc" stroke-width="2"/>
+    <circle cx="694" cy="640" r="5" fill="#a9b3cc"/>
+    <text class="call-tag" x="752" y="602" fill="#7fe0a3">✓ YOU KNOW THIS</text>
+    <text class="call-title" x="752" y="644">ADI Chain</text>
+    <text class="call-body" x="752" y="678">L2 on the ZKsync stack</text>
+
+    <!-- Ethereum -->
+    <line x1="694" y1="840" x2="736" y2="840" stroke="#a9b3cc" stroke-width="2"/>
+    <circle cx="694" cy="840" r="5" fill="#a9b3cc"/>
+    <text class="call-tag" x="752" y="802" fill="#7fe0a3">✓ YOU KNOW THIS</text>
+    <text class="call-title" x="752" y="844">Ethereum</text>
+    <text class="call-body" x="752" y="878">L1, where it settles</text>
+  </g></svg>
+</body>
+</html>
