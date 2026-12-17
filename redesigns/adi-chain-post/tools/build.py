@@ -48,7 +48,7 @@ def slab(key, label, cy, cols, label_fill):
       <polyline points="{pts(L, B, R)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.25"/>
       <polyline points="{pts((CX - A, cy + T), (CX, cy + H + T), (CX + A, cy + T))}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1"/>
       <g transform="translate({CX},{cy}) matrix(1,0.5,-1,0.5,0,0) rotate(-90)">
-        <text class="xx" x="0" y="{H - 20}" font-size="26" letter-spacing="2.5" fill="{label_fill}" text-anchor="middle">{label}</text>
+        <text class="xx" x="0" y="{H - 18}" font-size="40" letter-spacing="1.5" fill="{label_fill}" text-anchor="middle">{label}</text>
       </g>
     </g>'''
 
@@ -85,10 +85,10 @@ svg = f'''<svg class="stack" viewBox="0 0 1020 1080" xmlns="http://www.w3.org/20
 {slab(ent[0], ent[1], ent_cy, ent[3], ent[4])}
 
   <!-- what the Enterprise Layer is -->
-  <line x1="{CX + A + 16}" y1="{ent_cy}" x2="{CX + A + 64}" y2="{ent_cy}" stroke="#f25a0a" stroke-width="1.25"/>
+  <line x1="{CX + A + 16}" y1="{ent_cy}" x2="{CX + A + 62}" y2="{ent_cy}" stroke="#f25a0a" stroke-width="1.25"/>
   <circle cx="{CX + A + 16}" cy="{ent_cy}" r="3.5" fill="#f25a0a"/>
-  <text class="xx" x="{CX + A + 82}" y="{ent_cy - 6}" font-size="22" letter-spacing="2.5" fill="#ff8a3d">Dedicated environment</text>
-  <text class="x" x="{CX + A + 82}" y="{ent_cy + 26}" font-size="27" font-weight="500" fill="#9ba6c4">for regulated activity</text>
+  <text class="x" x="{CX + A + 80}" y="{ent_cy - 8}" font-size="40" font-weight="700" fill="#ff8a3d">Dedicated environment</text>
+  <text class="x" x="{CX + A + 80}" y="{ent_cy + 38}" font-size="40" font-weight="500" fill="#dfe4f2">for regulated activity</text>
 </svg>'''
 
 html = f'''<!DOCTYPE html>
@@ -125,28 +125,28 @@ html = f'''<!DOCTYPE html>
   }}
 
   .copy {{ position: absolute; left: 136px; top: 120px; width: 780px; height: 840px; display: flex; flex-direction: column; }}
-  .logo {{ width: 164px; height: auto; display: block; }}
+  .logo {{ width: 184px; height: auto; display: block; }}
 
   h1 {{ white-space: nowrap; margin-top: 178px; font-size: 148px; line-height: .9; }}
   h1 em {{ font-style: normal; color: var(--orange); display: block; }}
 
-  .sub {{ margin-top: 40px; font-size: 42px; line-height: 1.2; color: var(--muted); font-weight: 500; }}
+  .sub {{ margin-top: 44px; font-size: 56px; line-height: 1.15; color: #dfe4f2; font-weight: 500; }}
   .sub b {{ color: var(--text); font-weight: 500; }}
 
   .cta {{ margin-top: auto; display: inline-flex; align-self: flex-start; align-items: center; gap: 16px;
-          height: 76px; padding: 0 30px 0 36px; border-radius: 38px; background: var(--orange); color: #fff;
-          font-weight: 700; font-size: 32px; letter-spacing: .01em;
+          height: 88px; padding: 0 34px 0 40px; border-radius: 44px; background: var(--orange); color: #fff;
+          font-weight: 700; font-size: 40px; letter-spacing: .01em;
           box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px -14px rgba(0,0,0,.6); }}
-  .cta svg {{ width: 26px; height: 26px; }}
+  .cta svg {{ width: 30px; height: 30px; }}
 
-  svg.stack {{ position: absolute; left: 900px; top: 0; width: 1020px; height: 1080px; overflow: visible; }}
+  svg.stack {{ position: absolute; left: 850px; top: 0; width: 1020px; height: 1080px; overflow: visible; }}
 </style>
 </head>
 <body>
   <div class="copy">
     <img class="logo" src="assets/adi-logo.png" alt="ADI">
     <h1 class="xxx">Build for<em>institutional use.</em></h1>
-    <p class="sub x"><b>Keep your ZKsync code.</b> Add a compliance layer.</p>
+    <p class="sub x">The rules institutions follow, built in.</p>
     <div class="cta x">docs.adi.foundation
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </div>
