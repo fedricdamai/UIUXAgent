@@ -11,7 +11,7 @@
 ## Why the original felt stiff
 
 1. **It's 9 boxes.** 5 grey layer cards, 3 chips, 1 code window. Same radius, same grey, same stroke. It reads like a slide template, so the eye has nowhere to land.
-2. **The image and the post say different things.** The post's hook is ZKsync. The word ZKsync appears 0 times in the image. The headline "Build for institutional use" could sit on any enterprise chain's post.
+2. **The image and the post say different things.** The post's hook is ZKsync. The word ZKsync appears 0 times in the image. The headline "Build for institutional use" could sit on any enterprise chain's post. (v3 keeps that headline as the main idea, by choice. ZKsync now shows up in the subtitle and on the middle slab.)
 3. **The code window is empty.** Three grey bars under "Quickstart · Deploy the contract". For a developer audience, a fake code block signals there's nothing to show.
 4. **The diagram contradicts the copy.** The post says one "Enterprise Layer". The image brackets three cards (Institutions, Compliance, Applications) as "Enterprise Layers", plural.
 5. **Anti-slop tells:** radial arcs glowing behind the hero, three icon chips in a row ("EVM-compatible", "Dedicated controls", "Developer resources") that any L2 could claim, and the docs link set at about 20px in the bottom corner.
@@ -20,13 +20,13 @@
 
 | | Before | After |
 | --- | --- | --- |
-| Headline | BUILD FOR INSTITUTIONAL USE. | BUILD ON ZKSYNC? YOU ALREADY KNOW MOST OF ADI CHAIN. (the post's hook, in the image) |
+| Headline | BUILD FOR INSTITUTIONAL USE. | Kept, same white and orange split, now in Staff XXX Condensed |
 | Subtitle | 3 buzzword chips | One line: "Same ZKsync stack. One new layer." |
 | Main visual | 5 flat cards in a column | 3 stacked slabs: Ethereum, ZKsync stack, and the orange Enterprise Layer floating above with dashed lines to where it lands. One "NEW" tag. |
 | Code window | Empty placeholder | Cut |
 | Docs link | ~20px text, bottom corner | Orange button, nothing else beside it |
 | Background | Blue rings from the top-left | Kept: same rings, same colours |
-| Words on the image | 25 | 21, with 3 of them printed on the slabs |
+| Words on the image | 25 | 17, with 5 of them printed on the slabs |
 
 ## Type: Staff (R-Typography)
 
@@ -45,7 +45,7 @@ Staff is a paid font and isn't in this repo. `post.html` loads it from the insta
 
 The current PNGs use the **Staff trial files** ("Staff ... Test", from the foundry's test pack). Two things to know before posting:
 
-- **The trial files cover only A to Z, a to z, 0 to 9, comma and full stop.** The "?" in the headline isn't in them, so it falls back to Archivo. The licensed files have it. Drop them into `assets/fonts/` with the names above and rerun `node tools/render.js 2 shots/after@2x.png`.
+- **The trial files cover only A to Z, a to z, 0 to 9, comma and full stop.** The current copy fits inside that set. Any copy change that adds other punctuation needs the licensed files. Drop them into `assets/fonts/` with the names above and rerun `node tools/render.js 2 shots/after@2x.png`.
 - **Trial fonts are for testing, not for published work.** Render with the licensed files before this goes live.
 
 Without any Staff files the page falls back to Archivo at matching widths (62%, 72%, 84%). `assets/fonts/` is gitignored, so font files are never committed.
